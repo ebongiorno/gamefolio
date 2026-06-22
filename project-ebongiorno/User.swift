@@ -1,0 +1,94 @@
+//
+//  User.swift
+//
+//
+//  Created by Emily Bongiorno on 6/21/26.
+//
+import Foundation
+import SwiftUI
+import Combine
+
+class User: ObservableObject, Identifiable, Equatable {
+    
+    let id = UUID()
+    
+    //Basic account information
+    @Published var name: String
+    @Published var username: String
+    private var password: String
+    
+    //Statistics
+    @Published var gamesPlayed: Int
+    var playlistsCreated: Int {
+        playlists.count
+    }
+    
+    //Lists
+    @Published var playlists: [Playlist]
+    @Published var friends: [User]
+    
+    //Initializer
+    init(
+        name: String,
+        username: String,
+        password: String
+    ) {
+        self.name = name
+        self.username = username
+        self.password = password
+        self.gamesPlayed = 0
+        self.playlists = []
+        self.friends = []
+    }
+    
+    //Overload for testing
+    init(
+        name: String,
+        username: String,
+        password: String,
+        gamesPlayed: Int = 0,
+        playlists: [Playlist] = [],
+        friends: [User] = []
+    ) {
+        self.name = name
+        self.username = username
+        self.password = password
+        self.gamesPlayed = gamesPlayed
+        self.playlists = playlists
+        self.friends = friends
+    }
+    
+    //ID comparision
+    static func == (lhs: User, rhs: User) -> Bool {
+        lhs.id == rhs.id
+    }
+    
+    //Friend management
+    func addFriend(_ user: User) {
+        for friend in friends {
+            if friend.username == user.username {
+                return // already a friend
+            }
+        }
+        //closure faster?
+        //if !friends.contains(where: { $0.username == user.username })
+        friends.append(user)
+    }
+    
+    func removeFriend(_ user: User) {
+        //friends.removeAll { $0.username == user.username }
+        if let index = friends.firstIndex(of: user) {
+            friends.remove(at: index)
+        }
+    }
+    
+    // Playlist management
+    func addPlaylist(_ playlist: Playlist) {
+        playlists.append(playlist)
+    }
+    
+    // Password verification
+    func checkPassword(_ password: String) -> Bool {
+        return self.password == password
+    }
+}
