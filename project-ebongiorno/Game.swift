@@ -10,13 +10,14 @@ import SwiftUI
 import Combine
 
 class Game: ObservableObject, Identifiable {
-    let id = UUID()
+    let id: UUID
     var title: String
     var dev: String //developer and/or publisher
     @Published var hours: Double
     @Published var rating: Int
     
-    init(_ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0) {
+    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0) {
+        self.id = id
         self.title = title
         self.dev = dev
         self.hours = hours
