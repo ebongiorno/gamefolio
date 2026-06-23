@@ -10,7 +10,8 @@ import SwiftUI
 struct LoginView: View {
     @State private var email = ""
     @State private var password = ""
- 
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -114,7 +115,17 @@ struct LoginView: View {
                 .padding()
             }
         }
-        
+        .overlay(alignment: .topTrailing) {
+            // Way back out when shown as a sheet.
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 30))
+                    .foregroundStyle(.white)
+            }
+            .padding()
+        }
     }
 }
 
