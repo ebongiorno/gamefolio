@@ -16,6 +16,9 @@ class User: ObservableObject, Identifiable, Equatable {
     @Published var name: String
     @Published var username: String
     private var password: String
+    var passwordForPersistence: String {
+        password
+    }
     
     //Statistics
     var gamesPlayed: Int {
