@@ -8,6 +8,7 @@
 
 import Foundation
 import SwiftUI
+import Combine
 
 class GamefolioStore: ObservableObject {
     @Published var users: [User]
