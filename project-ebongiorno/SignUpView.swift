@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct SignUpView: View {
+    @Environment(\.dismiss) var dismiss
 
     @State private var username = ""
     @State private var email = ""
@@ -94,6 +95,7 @@ struct SignUpView: View {
 
                 Button {
                     createAccount()
+                    dismiss()
                 } label: {
                     Text("Sign Up")
                         .font(.custom("Jersey25-Regular", size: 22))
