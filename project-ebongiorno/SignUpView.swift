@@ -92,6 +92,20 @@ struct SignUpView: View {
                         )
                 }
 
+                Button {
+                    createAccount()
+                } label: {
+                    Text("Sign Up")
+                        .font(.custom("Jersey25-Regular", size: 22))
+                        .padding(.horizontal, 25)
+                        .padding(.vertical, 10)
+                        .background(
+                            Capsule()
+                                .fill(Color(red: 0.02, green: 0.09, blue: 0.33))
+                        )
+                }
+                .foregroundStyle(.white)
+                
                 Spacer()
             }
             .padding()
