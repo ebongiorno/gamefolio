@@ -11,10 +11,12 @@ import Combine
 class Playlist: Identifiable {
     let id = UUID()
     var title: String
+    var description: String
     var games: [Game]
     
-    init(title: String, games: [Game] = []) {
+    init(title: String, description: String, games: [Game] = []) {
         self.title = title
+        self.description = description
         self.games = games
     }
 }
