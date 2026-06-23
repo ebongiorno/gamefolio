@@ -29,17 +29,15 @@ struct SearchView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 Text("Search")
-                    .font(.custom("Jersey25-Regular", size: 35))
-                    .foregroundColor(.white)
+                    .modifier(fontMod(size: 35))
                     .padding(.horizontal)
                     .padding(.top)
 
                 TextField("Search games", text: $searchText)
-                    .font(.custom("Jersey25-Regular", size: 18))
+                    .modifier(fontMod(size: 18))
                     .padding(10)
                     .background(Color.gray.opacity(0.2))
                     .cornerRadius(8)
-                    .foregroundColor(.white)
                     .padding(.horizontal)
 
                 ScrollView {
@@ -48,8 +46,7 @@ struct SearchView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(game.title)
-                                        .font(.custom("Jersey25-Regular", size: 20))
-                                        .foregroundColor(.white)
+                                        .modifier(fontMod(size: 20))
                                     Text("by \(game.dev)")
                                         .font(.custom("Jersey25-Regular", size: 14))
                                         .foregroundColor(.gray)

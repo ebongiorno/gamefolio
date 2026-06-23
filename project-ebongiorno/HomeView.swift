@@ -18,8 +18,7 @@ struct HomeView: View {
 
             VStack(alignment: .leading, spacing: 16) {
                 Text("Welcome\(greetingName)")
-                    .font(.custom("Jersey25-Regular", size: 35))
-                    .foregroundColor(.white)
+                    .modifier(fontMod(size: 35))
                     .padding(.horizontal)
                     .padding(.top)
 
@@ -40,8 +39,7 @@ struct HomeView: View {
                             ForEach(games) { game in
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(game.title)
-                                        .font(.custom("Jersey25-Regular", size: 20))
-                                        .foregroundColor(.white)
+                                        .modifier(fontMod(size: 20))
                                     Text("by \(game.dev)")
                                         .font(.custom("Jersey25-Regular", size: 14))
                                         .foregroundColor(.gray)

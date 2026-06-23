@@ -28,8 +28,7 @@ struct ProfileView: View {
                             .foregroundColor(.white)
 
                         Text(user.name)
-                            .font(.custom("Jersey25-Regular", size: 35))
-                            .foregroundColor(.white)
+                            .modifier(fontMod(size: 35))
 
                         Text("@\(user.username)")
                             .font(.custom("Jersey25-Regular", size: 20))
@@ -53,7 +52,7 @@ struct ProfileView: View {
                             store.logout()
                         } label: {
                             Text("Log Out")
-                                .font(.custom("Jersey25-Regular", size: 22))
+                                .modifier(fontMod(size: 22))
                                 .padding(.horizontal, 25)
                                 .padding(.vertical, 10)
                                 .background(Capsule().fill(navy))
@@ -72,7 +71,7 @@ struct ProfileView: View {
                             showingLogin = true
                         } label: {
                             Text("Log In")
-                                .font(.custom("Jersey25-Regular", size: 22))
+                                .modifier(fontMod(size: 22))
                                 .padding(.horizontal, 25)
                                 .padding(.vertical, 10)
                                 .background(Capsule().fill(navy))
@@ -92,8 +91,7 @@ struct ProfileView: View {
     private func statCard(value: Int, label: String) -> some View {
         VStack(spacing: 4) {
             Text("\(value)")
-                .font(.custom("Jersey25-Regular", size: 30))
-                .foregroundColor(.white)
+                .modifier(fontMod(size: 30))
             Text(label)
                 .font(.custom("Jersey25-Regular", size: 16))
                 .foregroundColor(.gray)
