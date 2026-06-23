@@ -2,6 +2,8 @@
 //  HomeView.swift
 //  project-ebongiorno
 //
+//  Created by Brian Hlonggul on 6/23/26.
+//
 //  Landing screen: greets the user and shows their recent library games.
 //
 

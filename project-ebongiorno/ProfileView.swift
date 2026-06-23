@@ -2,6 +2,8 @@
 //  ProfileView.swift
 //  project-ebongiorno
 //
+//  Created by Brian Hlonggul on 6/23/26.
+//
 //  Shows the current user's account info and stats, plus a log out button.
 //
 

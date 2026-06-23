@@ -2,6 +2,8 @@
 //  MainTabView.swift
 //  project-ebongiorno
 //
+//  Created by Brian Hlonggul on 6/23/26.
+//
 //  The signed-in tab bar: Home, Search, Library, Profile.
 //
 

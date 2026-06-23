@@ -2,6 +2,8 @@
 //  SearchView.swift
 //  project-ebongiorno
 //
+//  Created by Brian Hlonggul on 6/23/26.
+//
 //  Searches the global catalog by title and lets the user add a game
 //  to their library.
 //

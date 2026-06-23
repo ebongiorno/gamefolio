@@ -2,6 +2,8 @@
 //  GamefolioStore.swift
 //  project-ebongiorno
 //
+//  Created by Brian Hlonggul on 6/23/26.
+//
 //  Shared app state: the current user and the global game catalog.
 //  Created once at the app entry and injected with .environmentObject.
 //
