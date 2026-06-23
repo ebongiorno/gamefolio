@@ -1,12 +1,14 @@
-
+//
 //  Game.swift
 //  project-ebongiorno
 //
 //  Created by Emily Bongiorno on 6/22/26.
 //
+
 import Foundation
 import SwiftUI
 import Combine
+
 class Game: ObservableObject{
     var title: String
     var dev: String //developer and/or publisher

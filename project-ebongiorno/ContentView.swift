@@ -81,18 +81,6 @@ struct LibraryView: View {
     }
 }
 
-struct LoginView: View {
-    var body: some View {
-        ZStack {
-            Color.black
-                .ignoresSafeArea()
-
-            Text("Login")
-                .foregroundColor(.white)
-        }
-    }
-}
-
 struct ProfileView: View {
     var body: some View {
         ZStack {
