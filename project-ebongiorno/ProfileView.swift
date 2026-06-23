@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @EnvironmentObject var store: GamefolioStore
+    @State private var showingLogin = false
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
 
@@ -34,34 +35,55 @@ struct ProfileView: View {
                     }
                     .padding(.top, 40)
 
-                    // Stats
-                    HStack(spacing: 16) {
-                        statCard(value: user.playlists.count, label: "Playlists")
-                        statCard(value: user.gamesPlayed, label: "Games")
-                        statCard(value: user.friends.count, label: "Friends")
-                    }
-                    .padding(.horizontal)
+                    if store.isLoggedIn {
+                        // Stats
+                        HStack(spacing: 16) {
+                            statCard(value: user.playlists.count, label: "Playlists")
+                            statCard(value: user.gamesPlayed, label: "Games")
+                            statCard(value: user.friends.count, label: "Friends")
+                        }
+                        .padding(.horizontal)
 
-                    Spacer()
+                        Spacer()
 
-                    // Log out
-                    Button {
-                        store.logout()
-                    } label: {
-                        Text("Log Out")
-                            .font(.custom("Jersey25-Regular", size: 22))
-                            .padding(.horizontal, 25)
-                            .padding(.vertical, 10)
-                            .background(Capsule().fill(navy))
+                        // Log out
+                        Button {
+                            store.logout()
+                        } label: {
+                            Text("Log Out")
+                                .font(.custom("Jersey25-Regular", size: 22))
+                                .padding(.horizontal, 25)
+                                .padding(.vertical, 10)
+                                .background(Capsule().fill(navy))
+                        }
+                        .foregroundColor(.white)
+                        .padding(.bottom, 40)
+                    } else {
+                        // Guest: invite to log in
+                        Text("You're browsing as a guest.")
+                            .font(.custom("Jersey25-Regular", size: 18))
+                            .foregroundColor(.gray)
+
+                        Spacer()
+
+                        Button {
+                            showingLogin = true
+                        } label: {
+                            Text("Log In")
+                                .font(.custom("Jersey25-Regular", size: 22))
+                                .padding(.horizontal, 25)
+                                .padding(.vertical, 10)
+                                .background(Capsule().fill(navy))
+                        }
+                        .foregroundColor(.white)
+                        .padding(.bottom, 40)
                     }
-                    .foregroundColor(.white)
-                    .padding(.bottom, 40)
                 }
-            } else {
-                Text("No user signed in.")
-                    .font(.custom("Jersey25-Regular", size: 20))
-                    .foregroundColor(.gray)
             }
+        }
+        .sheet(isPresented: $showingLogin) {
+            LoginView()
+                .environmentObject(store)
         }
     }
 

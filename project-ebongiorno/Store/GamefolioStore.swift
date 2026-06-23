@@ -15,7 +15,15 @@ class GamefolioStore: ObservableObject {
     @Published var catalog: [Game]
     @Published var currentUser: User?
 
-    var isLoggedIn: Bool { currentUser != nil }
+    // A throwaway browsing account used before anyone logs in. The app opens
+    // straight into the tabs as this guest; logging in swaps it for a real user.
+    let guest: User
+
+    // True only when signed into a real account (not the guest).
+    var isLoggedIn: Bool {
+        guard let currentUser else { return false }
+        return currentUser !== guest
+    }
 
     init() {
         let sample = [
@@ -34,7 +42,10 @@ class GamefolioStore: ObservableObject {
                                    description: "Relaxing picks",
                                    games: [sample[1], sample[3]]))
         self.users = [test]
-        self.currentUser = nil
+
+        let guest = User(name: "Guest", username: "guest", password: "")
+        self.guest = guest
+        self.currentUser = guest
     }
 
     func login(username: String, password: String) -> Bool {
@@ -52,5 +63,5 @@ class GamefolioStore: ObservableObject {
         return true
     }
 
-    func logout() { currentUser = nil }
+    func logout() { currentUser = guest }
 }
