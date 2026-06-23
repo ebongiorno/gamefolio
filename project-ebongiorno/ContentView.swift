@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject var user = User(name: "Test", username: "test", password: "123")
+    // create user test as one shared user instance across all tabs
     var body: some View {
         ZStack(alignment: .bottom) {
             
@@ -26,7 +28,7 @@ struct ContentView: View {
                         Label("Search", systemImage: "magnifyingglass")
                     }
 
-                LibraryView()
+                LibraryView(user: user)
                     .tabItem {
                         Label("Library", systemImage: "books.vertical")
                     }
@@ -64,18 +66,6 @@ struct SearchView: View {
                 .ignoresSafeArea()
 
             Text("Search")
-                .foregroundColor(.white)
-        }
-    }
-}
-
-struct LibraryView: View {
-    var body: some View {
-        ZStack {
-            Color.black
-                .ignoresSafeArea()
-
-            Text("Library")
                 .foregroundColor(.white)
         }
     }

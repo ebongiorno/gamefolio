@@ -29,9 +29,22 @@
 		333335002FE8B7B90077C66B /* project-ebongiornoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "project-ebongiornoUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E3D134652FEA34CD005CF69A /* Exceptions for "project-ebongiorno" folder in "project-ebongiorno" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 333334E82FE8B7B70077C66B /* project-ebongiorno */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		333334EB2FE8B7B70077C66B /* project-ebongiorno */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E3D134652FEA34CD005CF69A /* Exceptions for "project-ebongiorno" folder in "project-ebongiorno" target */,
+			);
 			path = "project-ebongiorno";
 			sourceTree = "<group>";
 		};

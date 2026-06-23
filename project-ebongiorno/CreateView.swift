@@ -25,6 +25,7 @@ struct CreatePlaylistView: View {
             VStack(alignment: .leading, spacing: 20) {
                 
                 Text("Create Playlist")
+                    .font(.custom("Jersey25-Regular", size: 35))
                     .font(.largeTitle)
                     .bold()
                 
@@ -36,7 +37,7 @@ struct CreatePlaylistView: View {
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
                         .foregroundColor(.white)
-                }
+                }.font(.custom("Jersey25-Regular", size: 18))
                 
                 // playlist description
                 HStack {
@@ -46,20 +47,23 @@ struct CreatePlaylistView: View {
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
                         .foregroundColor(.white)
-                }
+                }.font(.custom("Jersey25-Regular", size: 18))
                 
                 // add game section
                 Text("Add a Game: ")
                     .font(.headline)
+                    .font(.custom("Jersey25-Regular", size: 18))
                 
                 HStack {
                     TextField("Game Title", text: $gameTitleInput)
+                        .font(.custom("Jersey25-Regular", size: 18))
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
                         .foregroundColor(.white)
                     
                     TextField("Developer", text: $gameDevInput)
+                        .font(.custom("Jersey25-Regular", size: 18))
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
@@ -78,10 +82,12 @@ struct CreatePlaylistView: View {
                 // show games added
                 Text("Games Added:")
                     .font(.headline)
+                    .font(.custom("Jersey25-Regular", size: 18))
                 
                 List(gamesAdded, id: \.title) { game in
                     VStack(alignment: .leading) {
                         Text(game.title)
+                            .font(.custom("Jersey25-Regular", size: 18))
                         Text("by \(game.dev)")
                             .font(.caption)
                             .foregroundColor(.gray)
@@ -94,7 +100,12 @@ struct CreatePlaylistView: View {
                 HStack{
                     Button("Cancel") {
                         dismiss()
-                    }.padding()
+                    }.font(.custom("Jersey25-Regular", size: 18))
+                        .padding(8)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(8)
+                        .foregroundColor(.white)
+
                     
                     Spacer()
                     
@@ -102,7 +113,11 @@ struct CreatePlaylistView: View {
                         let newPlaylist = Playlist(title: playlistTitle, games: gamesAdded)
                         user.addPlaylist(newPlaylist)
                         dismiss()
-                    }.padding()
+                    }.font(.custom("Jersey25-Regular", size: 18))
+                        .padding(8)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(8)
+                        .foregroundColor(.white)
                 }
             }.padding()
                 .foregroundColor(.white)
