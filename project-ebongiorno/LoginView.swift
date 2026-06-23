@@ -98,6 +98,10 @@ struct LoginView: View {
                     //Login Button
                     Button {
                         // login logic
+                        if !email.isEmpty && !password.isEmpty {
+                            //check from json
+                            //if in, change to account view and read playlists
+                        }
                     } label: {
                         Text("Log In")
                             .font(.custom("Jersey25-Regular", size: 22))
