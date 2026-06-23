@@ -21,7 +21,6 @@ struct LibraryView: View {
                     HStack {
                         Text("Your Playlists")
                             .font(.custom("Jersey25-Regular", size: 35))
-                            .font(.largeTitle)
                             .bold()
                             .foregroundColor(.white)
                         
@@ -46,20 +45,30 @@ struct LibraryView: View {
                             .foregroundColor(.gray)
                             .padding()
                     } else {
-                        List {
-                            ForEach(user.playlists) { playlist in
-                                VStack(alignment: .leading) {
-                                    Text(playlist.title)
-                                        .font(.headline)
-                                    Text("\(playlist.games.count) games")
-                                        .font(.caption)
-                                        .foregroundColor(.gray)
+                        ScrollView {
+                            VStack(spacing: 16) {
+                                ForEach(user.playlists) { playlist in
+                                    NavigationLink {
+                                        PlaylistDetailView(playlist: playlist)
+                                    } label: {
+                                        VStack(alignment: .leading, spacing: 6) {
+                                            Text(playlist.title)
+                                                .font(.headline)
+                                                .foregroundColor(.white)
+                                                
+                                            Text("\(playlist.games.count) games")
+                                                .font(.caption)
+                                                .foregroundColor(.gray)
+                                        }.font(.custom("Jersey25-Regular", size: 16))
+                                        .padding()
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(Color.gray.opacity(0.2))
+                                        .cornerRadius(12)
+                                    }
                                 }
-                                .padding(.vertical, 4)
                             }
-                            .listRowBackground(Color.black)
+                            .padding(.horizontal)
                         }
-                        .scrollContentBackground(.hidden)
                     }
                     Spacer()
                 }

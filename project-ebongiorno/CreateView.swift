@@ -17,6 +17,7 @@ struct CreatePlaylistView: View {
     @State var gameTitleInput: String = ""
     @State var gameDevInput: String = ""
     @State var gamesAdded: [Game] = []
+    @State var gameRatingInput: Int = 0
     
     var body: some View {
         ZStack {
@@ -68,13 +69,29 @@ struct CreatePlaylistView: View {
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
                         .foregroundColor(.white)
+                }
+                
+                HStack {
+                    Picker("Rating", selection: $gameRatingInput) {
+                        ForEach(0..<6) { number in
+                            HStack {
+                                Text("\(number)")
+                                Image(systemName: "star.fill")
+                                    .foregroundColor(.yellow)
+                            }.tag(number)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .frame(width: 250)
+                    .foregroundColor(.white)
                     
                     Button("+") {
                         if !gameTitleInput.isEmpty && !gameDevInput.isEmpty {
-                            let newGame = Game(gameTitleInput, by: gameDevInput)
+                            let newGame = Game(gameTitleInput, by: gameDevInput, rating: gameRatingInput)
                             gamesAdded.append(newGame)
                             gameTitleInput = ""
                             gameDevInput = ""
+                            gameRatingInput = 0
                         }
                     }.padding(.horizontal)
                 }
@@ -91,6 +108,13 @@ struct CreatePlaylistView: View {
                         Text("by \(game.dev)")
                             .font(.caption)
                             .foregroundColor(.gray)
+                        HStack(spacing: 2) {
+                            ForEach(0..<game.rating, id: \.self) { _ in
+                                Image(systemName: "star.fill")
+                                    .foregroundColor(.yellow)
+                                    .font(.caption)
+                            }
+                        }
                     }
                 }.foregroundColor(.black)
                 
@@ -110,7 +134,7 @@ struct CreatePlaylistView: View {
                     Spacer()
                     
                     Button("Create Playlist") {
-                        let newPlaylist = Playlist(title: playlistTitle, games: gamesAdded)
+                        let newPlaylist = Playlist(title: playlistTitle, description: playlistDescription, games: gamesAdded)
                         user.addPlaylist(newPlaylist)
                         dismiss()
                     }.font(.custom("Jersey25-Regular", size: 18))
