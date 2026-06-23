@@ -8,7 +8,8 @@ import Foundation
 import SwiftUI
 import Combine
 
-class Playlist {
+class Playlist: Identifiable {
+    let id = UUID()
     var title: String
     var games: [Game]
     
