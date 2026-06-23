@@ -18,7 +18,6 @@ struct CreatePlaylistView: View {
     @State var gameDevInput: String = ""
     @State var gamesAdded: [Game] = []
     @State var gameRatingInput: Int = 0
-    @State var gameHours: Double = 0.0
     
     var body: some View {
         ZStack {
@@ -92,7 +91,6 @@ struct CreatePlaylistView: View {
                             gameTitleInput = ""
                             gameDevInput = ""
                             gameRatingInput = 0
-                            gameHours = 0.0
                         }
                     }.padding(.horizontal)
                 }
