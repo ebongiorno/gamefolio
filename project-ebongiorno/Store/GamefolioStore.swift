@@ -38,6 +38,29 @@ class GamefolioStore: ObservableObject {
         ]
         self.catalog = sample
 
+        //JSON loading data here
+        if let database = JSONDataManager.shared.load() {
+            self.users = database.users.map {
+                User(
+                    id: $0.id,
+                    name: $0.name,
+                    username: $0.username,
+                    password: $0.password
+                )
+            }
+            
+            let guest = User(
+                name: "Guest",
+                username: "guest",
+                password: ""
+            )
+            self.guest = guest
+            self.currentUser = guest
+
+            return
+        }
+        //END of JSON loading data
+        
         let test = User(name: "Test", username: "test", password: "123")
         test.library = Array(sample.prefix(4))
         test.addPlaylist(Playlist(title: "Cozy nights",
