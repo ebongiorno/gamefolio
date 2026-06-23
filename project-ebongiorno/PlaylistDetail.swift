@@ -33,7 +33,7 @@ struct PlaylistDetailView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
                         // loops through game array by id
-                        ForEach(playlist.games, id: \.title) { game in
+                        ForEach(playlist.games) { game in
                             VStack(alignment: .leading) {
                                 Text(game.title)
                                     .foregroundColor(.white)

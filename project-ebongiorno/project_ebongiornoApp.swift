@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct project_ebongiornoApp: App {
+    @StateObject private var store = GamefolioStore()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(store)
         }
     }
 }

@@ -1,0 +1,86 @@
+//
+//  SearchView.swift
+//  project-ebongiorno
+//
+//  Searches the global catalog by title and lets the user add a game
+//  to their library.
+//
+
+import SwiftUI
+
+struct SearchView: View {
+    @EnvironmentObject var store: GamefolioStore
+    @State private var searchText = ""
+
+    private var results: [Game] {
+        if searchText.isEmpty {
+            return store.catalog
+        }
+        return store.catalog.filter {
+            $0.title.lowercased().contains(searchText.lowercased())
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Search")
+                    .font(.custom("Jersey25-Regular", size: 35))
+                    .foregroundColor(.white)
+                    .padding(.horizontal)
+                    .padding(.top)
+
+                TextField("Search games", text: $searchText)
+                    .font(.custom("Jersey25-Regular", size: 18))
+                    .padding(10)
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(8)
+                    .foregroundColor(.white)
+                    .padding(.horizontal)
+
+                ScrollView {
+                    VStack(spacing: 12) {
+                        ForEach(results) { game in
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(game.title)
+                                        .font(.custom("Jersey25-Regular", size: 20))
+                                        .foregroundColor(.white)
+                                    Text("by \(game.dev)")
+                                        .font(.custom("Jersey25-Regular", size: 14))
+                                        .foregroundColor(.gray)
+                                }
+
+                                Spacer()
+
+                                Button {
+                                    store.currentUser?.addToLibrary(game)
+                                } label: {
+                                    Image(systemName: "plus.circle.fill")
+                                        .font(.system(size: 26))
+                                        .foregroundColor(.white)
+                                }
+                            }
+                            .padding()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.gray.opacity(0.2))
+                            .cornerRadius(12)
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+
+                Spacer()
+            }
+        }
+    }
+}
+
+#Preview {
+    let store = GamefolioStore()
+    store.currentUser = store.users.first
+    return SearchView()
+        .environmentObject(store)
+}

@@ -14,7 +14,7 @@ class Playlist: Identifiable {
     var description: String
     var games: [Game]
     
-    init(title: String, description: String, games: [Game] = []) {
+    init(title: String, description: String = "", games: [Game] = []) {
         self.title = title
         self.description = description
         self.games = games

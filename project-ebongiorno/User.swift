@@ -18,12 +18,15 @@ class User: ObservableObject, Identifiable, Equatable {
     private var password: String
     
     //Statistics
-    @Published var gamesPlayed: Int
+    var gamesPlayed: Int {
+        library.count
+    }
     var playlistsCreated: Int {
         playlists.count
     }
-    
+
     //Lists
+    @Published var library: [Game] = []
     @Published var playlists: [Playlist]
     @Published var friends: [User]
     
@@ -36,24 +39,23 @@ class User: ObservableObject, Identifiable, Equatable {
         self.name = name
         self.username = username
         self.password = password
-        self.gamesPlayed = 0
         self.playlists = []
         self.friends = []
     }
-    
+
     //Overload for testing
     init(
         name: String,
         username: String,
         password: String,
-        gamesPlayed: Int = 0,
+        library: [Game] = [],
         playlists: [Playlist] = [],
         friends: [User] = []
     ) {
         self.name = name
         self.username = username
         self.password = password
-        self.gamesPlayed = gamesPlayed
+        self.library = library
         self.playlists = playlists
         self.friends = friends
     }
@@ -85,6 +87,13 @@ class User: ObservableObject, Identifiable, Equatable {
     // Playlist management
     func addPlaylist(_ playlist: Playlist) {
         playlists.append(playlist)
+    }
+
+    // Library management
+    func addToLibrary(_ game: Game) {
+        if !library.contains(where: { $0.id == game.id }) {
+            library.append(game)
+        }
     }
     
     // Password verification

@@ -9,7 +9,8 @@ import Foundation
 import SwiftUI
 import Combine
 
-class Game: ObservableObject{
+class Game: ObservableObject, Identifiable {
+    let id = UUID()
     var title: String
     var dev: String //developer and/or publisher
     @Published var hours: Double
