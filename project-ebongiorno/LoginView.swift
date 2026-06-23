@@ -32,7 +32,6 @@ struct LoginView: View {
                         }
                         // Spacer()
                         Text("GameFolio")
-                            //.font(.custom("Jersey25-Regular", size: 40))
                             .modifier(fontMod(size: 40))
                         //Spacer()
                         ZStack {
