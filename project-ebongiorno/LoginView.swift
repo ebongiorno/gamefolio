@@ -77,6 +77,19 @@ struct LoginView: View {
                         .background(Color(.systemGray6).opacity(0.15))
                         .foregroundStyle(.white)
                 }
+                
+                //Links
+                Button("Forgot Password?") {
+                    // action
+                }
+                .font(.custom("Jersey25-Regular", size: 20))
+                .foregroundStyle(.white)
+
+                Button("Don't have an account? Sign Up") {
+                    // navigate to signup
+                }
+                .font(.custom("Jersey25-Regular", size: 20))
+                .foregroundStyle(.white)
 
                 //Login Button
                 Button {
