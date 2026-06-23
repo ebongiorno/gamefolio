@@ -1,0 +1,69 @@
+//
+//  GamefolioStore.swift
+//  project-ebongiorno
+//
+//  Created by Brian Hlonggul on 6/23/26.
+//
+//  Shared app state: the current user and the global game catalog.
+//  Created once at the app entry and injected with .environmentObject.
+//
+
+import Foundation
+import SwiftUI
+import Combine
+
+class GamefolioStore: ObservableObject {
+    @Published var users: [User]
+    @Published var catalog: [Game]
+    @Published var currentUser: User?
+
+    // A throwaway browsing account used before anyone logs in. The app opens
+    // straight into the tabs as this guest; logging in swaps it for a real user.
+    let guest: User
+
+    // True only when signed into a real account (not the guest).
+    var isLoggedIn: Bool {
+        guard let currentUser else { return false }
+        return currentUser !== guest
+    }
+
+    init() {
+        let sample = [
+            Game("Hollow Knight", by: "Team Cherry", hours: 32, rating: 5),
+            Game("Stardew Valley", by: "ConcernedApe", hours: 80, rating: 5),
+            Game("Hades", by: "Supergiant", hours: 45, rating: 5),
+            Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4),
+            Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5),
+            Game("Tetris", by: "Nintendo", hours: 10, rating: 4)
+        ]
+        self.catalog = sample
+
+        let test = User(name: "Test", username: "test", password: "123")
+        test.library = Array(sample.prefix(4))
+        test.addPlaylist(Playlist(title: "Cozy nights",
+                                   description: "Relaxing picks",
+                                   games: [sample[1], sample[3]]))
+        self.users = [test]
+
+        let guest = User(name: "Guest", username: "guest", password: "")
+        self.guest = guest
+        self.currentUser = guest
+    }
+
+    func login(username: String, password: String) -> Bool {
+        guard let match = users.first(where: { $0.username == username }),
+              match.checkPassword(password) else { return false }
+        currentUser = match
+        return true
+    }
+
+    func register(name: String, username: String, password: String) -> Bool {
+        guard !users.contains(where: { $0.username == username }) else { return false }
+        let user = User(name: name, username: username, password: password)
+        users.append(user)
+        currentUser = user
+        return true
+    }
+
+    func logout() { currentUser = guest }
+}

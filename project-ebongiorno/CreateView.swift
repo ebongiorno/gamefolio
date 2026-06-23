@@ -99,7 +99,7 @@ struct CreatePlaylistView: View {
                 Text("Games Added:")
                     .font(.custom("Jersey25-Regular", size: 27))
                 
-                List(gamesAdded, id: \.title) { game in
+                List(gamesAdded) { game in
                     VStack(alignment: .leading) {
                         Text(game.title)
                             .font(.custom("Jersey25-Regular", size: 18))
