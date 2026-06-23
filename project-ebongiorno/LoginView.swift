@@ -32,7 +32,7 @@ struct LoginView: View {
                         }
                         // Spacer()
                         Text("GameFolio")
-                            .font(.custom("Jersey25-Regular", size: 40))
+                            .modifier(fontMod(size: 40))
                         //Spacer()
                         ZStack {
                             Image(systemName: "bookmark.fill")
@@ -58,8 +58,7 @@ struct LoginView: View {
                     //Email
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Email")
-                            .font(.custom("Jersey25-Regular", size: 20))
-                            .foregroundStyle(.white)
+                            .modifier(fontMod(size: 20))
                         
                         TextField("", text: $email)
                             .padding()
@@ -70,8 +69,7 @@ struct LoginView: View {
                     //Password
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Password")
-                            .font(.custom("Jersey25-Regular", size: 20))
-                            .foregroundStyle(.white)
+                            .modifier(fontMod(size: 20))
                         
                         SecureField("", text: $password)
                             .padding()
@@ -83,17 +81,14 @@ struct LoginView: View {
                     Button("Forgot Password?") {
                         // action
                     }
-                    .font(.custom("Jersey25-Regular", size: 20))
-                    .foregroundStyle(.white)
+                    .modifier(fontMod(size: 20))
                     
                     //NavigationStack {
                     NavigationLink(destination: SignUpView()) {
                         Text("Don't have an account? Sign Up")
-                            .font(.custom("Jersey25-Regular", size: 20))
-                            .foregroundStyle(.white)
+                            .modifier(fontMod(size: 20))
                     }
-                    .font(.custom("Jersey25-Regular", size: 20))
-                    .foregroundStyle(.white)
+                    .modifier(fontMod(size: 20))
                     
                     //Login Button
                     Button {
