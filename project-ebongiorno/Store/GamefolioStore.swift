@@ -66,4 +66,41 @@ class GamefolioStore: ObservableObject {
     }
 
     func logout() { currentUser = guest }
+    
+    private func savedGame(from game: Game) -> SavedGame {
+        SavedGame(
+            id: game.id,
+            title: game.title,
+            dev: game.dev,
+            hours: game.hours,
+            rating: game.rating
+        )
+    }
+    
+    private func savedPlaylist(from playlist: Playlist) -> SavedPlaylist {
+        SavedPlaylist(
+            id: playlist.id,
+            title: playlist.title,
+            description: playlist.description,
+            games: playlist.games.map(savedGame)
+        )
+    }
+    
+    private func savedUser(from user: User) -> SavedUser {
+        SavedUser(
+            id: user.id,
+            name: user.name,
+            username: user.username,
+            password: user.passwordForPersistence,
+            library: user.library.map(savedGame),
+            playlists: user.playlists.map(savedPlaylist)
+        )
+    }
+    
+    func saveUsers() {
+        let database = SavedDatabase(
+            users: users.map(savedUser)
+        )
+        JSONDataManager.shared.save(database)
+    }
 }
