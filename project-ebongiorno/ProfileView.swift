@@ -83,8 +83,20 @@ struct ProfileView: View {
             }
         }
         .sheet(isPresented: $showingLogin) {
-            LoginView()
-                .environmentObject(store)
+            ZStack(alignment: .topTrailing) {
+                LoginView()
+                    .environmentObject(store)
+
+                // Explicit way back out of the login sheet.
+                Button {
+                    showingLogin = false
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 30))
+                        .foregroundStyle(.white)
+                }
+                .padding()
+            }
         }
     }
 
