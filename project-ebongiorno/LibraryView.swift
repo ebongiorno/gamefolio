@@ -53,14 +53,15 @@ struct LibraryView: View {
                                     } label: {
                                         VStack(alignment: .leading, spacing: 6) {
                                             Text(playlist.title)
+                                                .font(.custom("Jersey25-Regular", size: 18))
                                                 .font(.headline)
                                                 .foregroundColor(.white)
                                                 
                                             Text("\(playlist.games.count) games")
+                                                .font(.custom("Jersey25-Regular", size: 14))
                                                 .font(.caption)
                                                 .foregroundColor(.gray)
-                                        }.font(.custom("Jersey25-Regular", size: 16))
-                                        .padding()
+                                        }.padding()
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         .background(Color.gray.opacity(0.2))
                                         .cornerRadius(12)
