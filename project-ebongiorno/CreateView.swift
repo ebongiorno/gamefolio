@@ -52,7 +52,6 @@ struct CreatePlaylistView: View {
                 
                 // add game section
                 Text("Add a Game: ")
-                    .font(.headline)
                     .font(.custom("Jersey25-Regular", size: 18))
                 
                 HStack {
@@ -98,8 +97,7 @@ struct CreatePlaylistView: View {
                 
                 // show games added
                 Text("Games Added:")
-                    .font(.headline)
-                    .font(.custom("Jersey25-Regular", size: 18))
+                    .font(.custom("Jersey25-Regular", size: 27))
                 
                 List(gamesAdded, id: \.title) { game in
                     VStack(alignment: .leading) {
@@ -107,7 +105,7 @@ struct CreatePlaylistView: View {
                             .font(.custom("Jersey25-Regular", size: 18))
                         Text("by \(game.dev)")
                             .font(.caption)
-                            .foregroundColor(.gray)
+                            .foregroundStyle(Color(red: 0.83, green: 0.83, blue: 0.83))
                         HStack(spacing: 2) {
                             ForEach(0..<game.rating, id: \.self) { _ in
                                 Image(systemName: "star.fill")
@@ -115,8 +113,11 @@ struct CreatePlaylistView: View {
                                     .font(.caption)
                             }
                         }
-                    }
-                }.foregroundColor(.black)
+                    }.listRowBackground(Color.gray.opacity(0.5))
+                }.foregroundColor(.white)
+                    .scrollContentBackground(.hidden)
+                    .background(Color.gray.opacity(0.2))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
                 
                 Spacer()
                 

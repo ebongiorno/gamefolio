@@ -26,6 +26,7 @@ struct PlaylistDetailView: View {
                     .foregroundColor(.white.opacity(0.9))
                 
                 Text("\(playlist.games.count) games")
+                    .font(.custom("Jersey25-Regular", size: 16))
                     .foregroundColor(.gray)
                 
                 Divider().background(Color.white)
