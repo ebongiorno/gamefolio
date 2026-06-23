@@ -53,6 +53,45 @@ struct LoginView: View {
                 Text("Log In")
                     .font(.custom("Jersey25-Regular", size: 30))
                     .foregroundStyle(.white)
+                
+                //Email
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Email")
+                        .font(.custom("Jersey25-Regular", size: 20))
+                        .foregroundStyle(.white)
+
+                    TextField("", text: $email)
+                        .padding()
+                        .background(Color(.systemGray6).opacity(0.15))
+                        .foregroundStyle(.white)
+                }
+
+                //Password
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Password")
+                        .font(.custom("Jersey25-Regular", size: 20))
+                        .foregroundStyle(.white)
+
+                    SecureField("", text: $password)
+                        .padding()
+                        .background(Color(.systemGray6).opacity(0.15))
+                        .foregroundStyle(.white)
+                }
+
+                //Login Button
+                Button {
+                    // login logic
+                } label: {
+                    Text("Log In")
+                        .font(.custom("Jersey25-Regular", size: 22))
+                        .padding(.horizontal, 25)
+                        .padding(.vertical, 10)
+                        .background(
+                            Capsule()
+                                .fill(Color(red: 0.02, green: 0.09, blue: 0.33))
+                        )
+                }
+                .foregroundStyle(.white)
 
                 Spacer()
             }
