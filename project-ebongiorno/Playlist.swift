@@ -10,9 +10,9 @@ import Combine
 
 class Playlist {
     var title: String
-    var games: [String]
+    var games: [Game]
     
-    init(title: String, games: [String] = []) {
+    init(title: String, games: [Game] = []) {
         self.title = title
         self.games = games
     }
