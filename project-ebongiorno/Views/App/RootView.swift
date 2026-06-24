@@ -17,10 +17,10 @@ struct RootView: View {
     var body: some View {
         MainTabView()
             .onChange(of: scenePhase) { phase in
-                // Persist the guest's library/playlists whenever the app leaves
-                // the foreground (covers changes made anywhere, e.g. Create).
+                // Persist whenever the app leaves the foreground (covers changes
+                // made anywhere, e.g. the Create screen).
                 if phase != .active {
-                    store.persistGuest()
+                    store.persist()
                 }
             }
     }

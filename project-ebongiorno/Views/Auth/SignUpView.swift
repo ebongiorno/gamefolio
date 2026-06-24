@@ -8,12 +8,14 @@
 import SwiftUI
 
 struct SignUpView: View {
+    @EnvironmentObject var store: GamefolioStore
     @Environment(\.dismiss) var dismiss
 
     @State private var username = ""
-    @State private var email = ""
+    @State private var name = ""
     @State private var password = ""
     @State private var confirmPassword = ""
+    @State private var error = ""
 
     var body: some View {
         ZStack {
@@ -36,6 +38,8 @@ struct SignUpView: View {
                         .foregroundStyle(.white)
 
                     TextField("", text: $username)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .foregroundStyle(.white)
@@ -45,13 +49,13 @@ struct SignUpView: View {
                         )
                 }
 
-                // Email
+                // Name
                 VStack(alignment: .leading) {
-                    Text("Email")
+                    Text("Name")
                         .font(.custom("Jersey25-Regular", size: 20))
                         .foregroundStyle(.white)
 
-                    TextField("", text: $email)
+                    TextField("", text: $name)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .foregroundStyle(.white)
@@ -93,9 +97,14 @@ struct SignUpView: View {
                         )
                 }
 
+                if !error.isEmpty {
+                    Text(error)
+                        .font(.custom("Jersey25-Regular", size: 16))
+                        .foregroundStyle(.red)
+                }
+
                 Button {
                     createAccount()
-                    dismiss()
                 } label: {
                     Text("Sign Up")
                         .font(.custom("Jersey25-Regular", size: 22))
@@ -115,10 +124,28 @@ struct SignUpView: View {
     }
 
     func createAccount() {
-        //logic here later
+        let trimmedUsername = username.trimmingCharacters(in: .whitespaces)
+        let trimmedName = name.trimmingCharacters(in: .whitespaces)
+
+        guard !trimmedUsername.isEmpty, !password.isEmpty else {
+            error = "Please enter a username and password."
+            return
+        }
+        guard password == confirmPassword else {
+            error = "Passwords don't match."
+            return
+        }
+
+        let displayName = trimmedName.isEmpty ? trimmedUsername : trimmedName
+        if !store.register(name: displayName, username: trimmedUsername, password: password) {
+            error = "That username is already taken."
+        }
+        // On success the new account becomes current; LoginView's .onChange
+        // dismisses the whole sheet (and register() carries over guest data).
     }
 }
 
 #Preview {
     SignUpView()
+        .environmentObject(GamefolioStore())
 }

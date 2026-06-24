@@ -8,8 +8,10 @@
 import SwiftUI
 
 struct LoginView: View {
-    @State private var email = ""
+    @EnvironmentObject var store: GamefolioStore
+    @State private var username = ""
     @State private var password = ""
+    @State private var error = ""
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -56,12 +58,14 @@ struct LoginView: View {
                         .font(.custom("Jersey25-Regular", size: 30))
                         .foregroundStyle(.white)
                     
-                    //Email
+                    //Username
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Email")
+                        Text("Username")
                             .modifier(fontMod(size: 20))
-                        
-                        TextField("", text: $email)
+
+                        TextField("", text: $username)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
                             .padding()
                             .background(Color(.systemGray6).opacity(0.15))
                             .foregroundStyle(.white)
@@ -91,13 +95,19 @@ struct LoginView: View {
                     }
                     .modifier(fontMod(size: 20))
                     
+                    if !error.isEmpty {
+                        Text(error)
+                            .font(.custom("Jersey25-Regular", size: 16))
+                            .foregroundStyle(.red)
+                    }
+
                     //Login Button
                     Button {
-                        // login logic
-                        if !email.isEmpty && !password.isEmpty {
-                            //check from json
-                            //if in, change to account view and read playlists
+                        if !store.login(username: username, password: password) {
+                            error = "Incorrect username or password."
                         }
+                        // On success, currentUser becomes a real account →
+                        // the .onChange below dismisses the sheet.
                     } label: {
                         Text("Log In")
                             .font(.custom("Jersey25-Regular", size: 22))
@@ -126,9 +136,15 @@ struct LoginView: View {
             }
             .padding()
         }
+        // Covers both login here and a successful Sign Up pushed on top:
+        // when an account becomes current, close the whole sheet.
+        .onChange(of: store.isLoggedIn) { loggedIn in
+            if loggedIn { dismiss() }
+        }
     }
 }
 
 #Preview {
     LoginView()
+        .environmentObject(GamefolioStore())
 }

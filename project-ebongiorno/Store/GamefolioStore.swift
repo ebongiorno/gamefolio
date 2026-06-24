@@ -38,8 +38,21 @@ class GamefolioStore: ObservableObject {
         ]
         self.catalog = sample
 
-        // Seed accounts (real-account login is separate from persistence;
-        // the guest is the local profile we save/restore from disk).
+        // Restore persisted accounts, or seed a starter account on first launch.
+        if let saved = JSONDataManager.shared.load([UserSnapshot].self, from: Self.accountsFile) {
+            self.users = Self.rebuiltUsers(from: saved)
+        } else {
+            self.users = Self.seededUsers(sample)
+        }
+
+        let guest = User(name: "Guest", username: "guest", password: "")
+        self.guest = guest
+        self.currentUser = guest
+        loadGuestData(into: guest)
+    }
+
+    // Starter data on first launch (before anything is persisted).
+    private static func seededUsers(_ sample: [Game]) -> [User] {
         let test = User(name: "Test", username: "test", password: "123")
         test.bio = "Cozy-game enjoyer & FPS goblin. Always taking recs."
         test.library = Array(sample.prefix(4))
@@ -54,12 +67,17 @@ class GamefolioStore: ObservableObject {
                                    games: [sample[5]]))
         test.addFriend(User(name: "Emily Bongiorno", username: "emilyplays", password: ""))
         test.addFriend(User(name: "Emma Lopez", username: "emmagames", password: ""))
-        self.users = [test]
+        return [test]
+    }
 
-        let guest = User(name: "Guest", username: "guest", password: "")
-        self.guest = guest
-        self.currentUser = guest
-        loadGuestData(into: guest)
+    // Rebuild accounts from snapshots, re-linking friends by id.
+    private static func rebuiltUsers(from snapshots: [UserSnapshot]) -> [User] {
+        let loaded = snapshots.map { $0.makeUser() }
+        let byID = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
+        for (snap, user) in zip(snapshots, loaded) {
+            user.friends = snap.friends.compactMap { byID[$0] }
+        }
+        return loaded
     }
 
     func login(username: String, password: String) -> Bool {
@@ -85,22 +103,33 @@ class GamefolioStore: ObservableObject {
         guest.avatarData = nil
         guest.library = []
         guest.playlists = []
-        persistGuest()
 
         users.append(user)
         currentUser = user
+        persist()   // saves the cleared guest + the new account
         return true
     }
 
     func logout() { currentUser = guest }
 
-    // MARK: - Guest persistence (one JSON file via JSONDataManager)
-    // The guest is a first-class local profile: anyone can build a library and
-    // playlists without an account, and it survives relaunches.
+    // MARK: - Persistence (JSON files via JSONDataManager)
+    // The guest is a local profile saved to guest.json; registered accounts are
+    // saved to accounts.json. `persist()` writes both, so any change is safe
+    // whoever is signed in.
 
     private static let guestFile = "guest.json"
+    private static let accountsFile = "accounts.json"
 
-    func persistGuest() {
+    func persist() {
+        persistGuest()
+        persistAccounts()
+    }
+
+    private func persistAccounts() {
+        JSONDataManager.shared.save(users.map(UserSnapshot.init), to: Self.accountsFile)
+    }
+
+    private func persistGuest() {
         let snapshot = GuestSnapshot(
             name: guest.name,
             bio: guest.bio,

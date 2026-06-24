@@ -54,3 +54,35 @@ struct GuestSnapshot: Codable {
     var library: [GameSnapshot]
     var playlists: [PlaylistSnapshot]
 }
+
+// A full registered account. `friends` holds friend IDs, re-linked after decode.
+struct UserSnapshot: Codable {
+    var id: UUID
+    var name: String
+    var username: String
+    var password: String
+    var bio: String
+    var avatarData: Data?
+    var library: [GameSnapshot]
+    var playlists: [PlaylistSnapshot]
+    var friends: [UUID]
+
+    init(_ u: User) {
+        id = u.id; name = u.name; username = u.username
+        password = u.passwordForPersistence
+        bio = u.bio; avatarData = u.avatarData
+        library = u.library.map(GameSnapshot.init)
+        playlists = u.playlists.map(PlaylistSnapshot.init)
+        friends = u.friends.map { $0.id }
+    }
+
+    // Rebuilds the user WITHOUT friends (those are re-linked separately by id).
+    func makeUser() -> User {
+        User(
+            id: id, name: name, username: username, password: password,
+            bio: bio, avatarData: avatarData,
+            library: library.map(\.game),
+            playlists: playlists.map(\.playlist)
+        )
+    }
+}

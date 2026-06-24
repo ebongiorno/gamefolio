@@ -58,7 +58,7 @@ struct SearchView: View {
                                     if let user = store.currentUser {
                                         user.addToLibrary(game)
                                         store.currentUser = user   // nudge
-                                        store.persistGuest()
+                                        store.persist()
                                     }
                                 } label: {
                                     Image(systemName: "plus.circle.fill")
