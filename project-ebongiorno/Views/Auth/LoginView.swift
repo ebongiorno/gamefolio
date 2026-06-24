@@ -28,6 +28,7 @@ struct LoginView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 96, height: 96)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
 
                         Text("GameFolio")
                             .modifier(fontMod(size: 40))
