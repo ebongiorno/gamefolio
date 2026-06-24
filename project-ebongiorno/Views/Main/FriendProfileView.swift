@@ -19,7 +19,7 @@ struct FriendProfileView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             ScrollView {
                 VStack(spacing: 20) {
@@ -110,9 +110,8 @@ struct FriendProfileView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     // MARK: - Reusable pieces (mirror ProfileView's, which are private to it)
@@ -120,7 +119,8 @@ struct FriendProfileView: View {
     private func statCard(value: Int, label: String) -> some View {
         VStack(spacing: 4) {
             Text("\(value)")
-                .modifier(fontMod(size: 30))
+                .font(.custom("Jersey25-Regular", size: 30))
+                .foregroundColor(.white)   // on navy accent
             Text(label)
                 .font(.custom("Jersey25-Regular", size: 16))
                 .foregroundColor(.gray)
@@ -147,7 +147,8 @@ struct FriendProfileView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(game.title)
-                        .modifier(fontMod(size: 22))
+                        .font(.custom("Jersey25-Regular", size: 22))
+                        .foregroundColor(.white)   // on navy accent
                     Text("by \(game.dev)")
                         .font(.custom("Jersey25-Regular", size: 14))
                         .foregroundColor(.gray)

@@ -14,25 +14,25 @@ struct LibraryView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.black.ignoresSafeArea()
-                
+                Theme.background.ignoresSafeArea()
+
                 VStack(alignment: .leading) {
                     //header
                     HStack {
                         Text("Your Playlists")
                             .font(.custom("Jersey25-Regular", size: 35))
                             .bold()
-                            .foregroundColor(.white)
-                        
+                            .foregroundColor(.primary)
+
                         Spacer()
-                        
+
                         // create button
                         Button {
                             showingCreate = true
                         } label: {
                             Image(systemName: "plus.circle.fill")
                                 .font(.system(size: 28))
-                                .foregroundColor(.white)
+                                .foregroundColor(.primary)
                         }
                     }
                     .padding(.horizontal)
@@ -55,7 +55,7 @@ struct LibraryView: View {
                                             Text(playlist.title)
                                                 .font(.custom("Jersey25-Regular", size: 18))
                                                 .font(.headline)
-                                                .foregroundColor(.white)
+                                                .foregroundColor(.primary)
                                                 
                                             Text("\(playlist.games.count) games")
                                                 .font(.custom("Jersey25-Regular", size: 14))

@@ -25,7 +25,7 @@ struct SearchView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 12) {
                 Text("Search")

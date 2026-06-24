@@ -25,7 +25,7 @@ struct AvatarView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)
-                .foregroundColor(.white)
+                .foregroundColor(.secondary)
         }
     }
 }

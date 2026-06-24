@@ -39,7 +39,7 @@ struct EditProfileView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 20) {
                 Text("Edit Profile")
@@ -71,7 +71,7 @@ struct EditProfileView: View {
                         .padding()
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
                 }
 
                 Spacer()
@@ -99,7 +99,8 @@ struct EditProfileView: View {
                         store.persist()
                         dismiss()
                     }
-                    .modifier(fontMod(size: 18))
+                    .font(.custom("Jersey25-Regular", size: 18))
+                    .foregroundColor(.white)   // on navy accent
                     .padding(.horizontal, 25)
                     .padding(.vertical, 10)
                     .background(Capsule().fill(navy))
@@ -125,7 +126,7 @@ struct EditProfileView: View {
                 .padding()
                 .background(Color.gray.opacity(0.2))
                 .cornerRadius(8)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.primary)
         }
     }
 }

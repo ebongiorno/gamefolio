@@ -13,10 +13,21 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject var store: GamefolioStore
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("preferredAppearance") private var preferredAppearance = "dark"
+
+    // Drives the whole app's Light/Dark from the persisted Preferences setting.
+    // "system" → nil (follow the device).
+    private var preferredScheme: ColorScheme? {
+        switch preferredAppearance {
+        case "light": return .light
+        case "dark":  return .dark
+        default:      return nil
+        }
+    }
 
     var body: some View {
         MainTabView()
-            .preferredColorScheme(.dark)   // app is all-dark; stops light chrome flashing on tab switches
+            .preferredColorScheme(preferredScheme)
             .onChange(of: scenePhase) { phase in
                 // Persist whenever the app leaves the foreground (covers changes
                 // made anywhere, e.g. the Create screen).

@@ -31,14 +31,13 @@ struct NotificationsSettingsView: View {
             .disabled(!notificationsEnabled)
         }
         .font(.custom("Jersey25-Regular", size: 18))
-        .foregroundColor(.white)
+        .foregroundColor(.primary)
         .scrollContentBackground(.hidden)
-        .background(Color.black.ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Notifications")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
 

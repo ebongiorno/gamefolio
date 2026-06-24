@@ -19,33 +19,33 @@ struct SignUpView: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            Theme.background
                 .ignoresSafeArea()
             
             VStack(spacing: 20) {
                 // Header
                 Text("Create Account")
                         .font(.custom("Jersey25-Regular", size: 40))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
 
                 Divider()
-                    .overlay(.white.opacity(0.3))
+                    .overlay(Color.gray.opacity(0.4))
 
                 // Username
                 VStack(alignment: .leading) {
                     Text("Username")
                         .font(.custom("Jersey25-Regular", size: 20))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
 
                     TextField("", text: $username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
                         .background(
                             RoundedRectangle(cornerRadius: 15)
-                                .fill(Color.white.opacity(0.1))
+                                .fill(Color.gray.opacity(0.2))
                         )
                 }
 
@@ -53,15 +53,15 @@ struct SignUpView: View {
                 VStack(alignment: .leading) {
                     Text("Name")
                         .font(.custom("Jersey25-Regular", size: 20))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
 
                     TextField("", text: $name)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
                         .background(
                             RoundedRectangle(cornerRadius: 15)
-                                .fill(Color.white.opacity(0.1))
+                                .fill(Color.gray.opacity(0.2))
                         )
                 }
 
@@ -69,15 +69,15 @@ struct SignUpView: View {
                 VStack(alignment: .leading) {
                     Text("Password")
                         .font(.custom("Jersey25-Regular", size: 20))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
 
                     SecureField("", text: $password)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
                         .background(
                             RoundedRectangle(cornerRadius: 15)
-                                .fill(Color.white.opacity(0.1))
+                                .fill(Color.gray.opacity(0.2))
                         )
                 }
 
@@ -85,15 +85,15 @@ struct SignUpView: View {
                 VStack(alignment: .leading) {
                     Text("Confirm Password")
                         .font(.custom("Jersey25-Regular", size: 20))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
 
                     SecureField("", text: $confirmPassword)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
                         .background(
                             RoundedRectangle(cornerRadius: 15)
-                                .fill(Color.white.opacity(0.1))
+                                .fill(Color.gray.opacity(0.2))
                         )
                 }
 
@@ -115,8 +115,8 @@ struct SignUpView: View {
                                 .fill(Color(red: 0.02, green: 0.09, blue: 0.33))
                         )
                 }
-                .foregroundStyle(.white)
-                
+                .foregroundStyle(.white)   // on navy accent
+
                 Spacer()
             }
             .padding()

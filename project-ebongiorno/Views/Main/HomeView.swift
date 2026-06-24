@@ -71,7 +71,7 @@ struct HomeView: View {
                             NavigationLink(destination: GameListView(title: selectedGenre.rawValue, games: genreGames)) {
                                 Text("See All")
                                     .font(.custom("Jersey25-Regular", size: 16))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.primary)
                             }
                         }
                         .padding(.horizontal)
@@ -96,7 +96,7 @@ struct HomeView: View {
                     Spacer(minLength: 20)
                 }
             }
-            .background(Color.black.ignoresSafeArea())
+            .background(Theme.background.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
         }
     }
@@ -117,7 +117,7 @@ struct HomeView: View {
                 NavigationLink(destination: destination()) {
                     Text("See All")
                         .font(.custom("Jersey25-Regular", size: 16))
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
             }
             .padding(.horizontal)
@@ -136,7 +136,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: "music.note.list")
                     .font(.system(size: 26))
-                    .foregroundColor(.white)
+                    .foregroundColor(.primary)
                 Spacer(minLength: 0)
                 Text(playlist.title)
                     .modifier(fontMod(size: 18))
@@ -205,7 +205,7 @@ struct HomeView: View {
                             .background(
                                 Capsule().fill(selectedGenre == genre ? navy : Color.gray.opacity(0.2))
                             )
-                            .foregroundColor(.white)
+                            .foregroundColor(selectedGenre == genre ? .white : .primary)
                     }
                     .buttonStyle(.plain)
                 }

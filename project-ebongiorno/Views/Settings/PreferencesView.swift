@@ -4,8 +4,8 @@
 //
 //  Created by Brian Hlonggul on 6/23/26.
 //
-//  Preferences sub-page. The appearance setting is persisted but not yet
-//  active — real light/dark theming is a later UI pass.
+//  Preferences sub-page. The Appearance setting is persisted and drives the
+//  whole app's Light/Dark (applied in RootView via preferredColorScheme).
 //
 
 import SwiftUI
@@ -27,20 +27,19 @@ struct PreferencesView: View {
             } header: {
                 Text("Appearance")
             } footer: {
-                Text("Light/Dark theming is coming soon — GameFolio currently uses Dark.")
+                Text("Choose how GameFolio looks. System follows your device setting.")
                     .foregroundColor(.gray)
             }
             .listRowBackground(Color.gray.opacity(0.2))
         }
         .font(.custom("Jersey25-Regular", size: 18))
-        .foregroundColor(.white)
+        .foregroundColor(.primary)
         .scrollContentBackground(.hidden)
-        .background(Color.black.ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Preferences")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
 

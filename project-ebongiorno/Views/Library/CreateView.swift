@@ -22,10 +22,10 @@ struct CreatePlaylistView: View {
     
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
-            
+            Theme.background.ignoresSafeArea()
+
             VStack(alignment: .leading, spacing: 20) {
-                
+
                 Text("Create Playlist")
                     .font(.custom("Jersey25-Regular", size: 35))
                     .font(.largeTitle)
@@ -38,7 +38,7 @@ struct CreatePlaylistView: View {
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }.font(.custom("Jersey25-Regular", size: 18))
                 
                 // playlist description
@@ -48,7 +48,7 @@ struct CreatePlaylistView: View {
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }.font(.custom("Jersey25-Regular", size: 18))
                 
                 // add game section
@@ -61,14 +61,14 @@ struct CreatePlaylistView: View {
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                     
                     TextField("Developer", text: $gameDevInput)
                         .font(.custom("Jersey25-Regular", size: 18))
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
 
                 // game genre
@@ -80,7 +80,7 @@ struct CreatePlaylistView: View {
                         }
                     }
                     .pickerStyle(.menu)
-                    .tint(.white)
+                    .tint(.primary)
                     Spacer()
                 }.font(.custom("Jersey25-Regular", size: 18))
 
@@ -93,10 +93,10 @@ struct CreatePlaylistView: View {
                                     .tint(.yellow)
                             }.tag(number)
                         }
-                    }.tint(.white)
+                    }.tint(.primary)
                     .pickerStyle(.menu)
                     .frame(width: 250)
-                    .foregroundColor(.white)
+                    .foregroundColor(.primary)
                     
                     Button("+") {
                         if !gameTitleInput.isEmpty && !gameDevInput.isEmpty {
@@ -132,7 +132,7 @@ struct CreatePlaylistView: View {
                             }
                         }
                     }.listRowBackground(Color.gray.opacity(0.5))
-                }.foregroundColor(.white)
+                }.foregroundColor(.primary)
                     .scrollContentBackground(.hidden)
                     .background(Color.gray.opacity(0.2))
                     .clipShape(RoundedRectangle(cornerRadius: 8))
@@ -147,7 +147,7 @@ struct CreatePlaylistView: View {
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
 
                     
                     Spacer()
@@ -160,10 +160,10 @@ struct CreatePlaylistView: View {
                         .padding(8)
                         .background(Color.gray.opacity(0.2))
                         .cornerRadius(8)
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
             }.padding()
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
         }
     }
 }

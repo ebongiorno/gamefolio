@@ -28,7 +28,7 @@ struct FindFriendsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.black.ignoresSafeArea()
+                Theme.background.ignoresSafeArea()
 
                 VStack(alignment: .leading, spacing: 12) {
                     TextField("", text: $searchText,
@@ -64,13 +64,12 @@ struct FindFriendsView: View {
             }
             .navigationTitle("Find Friends")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.black, for: .navigationBar)
+            .toolbarBackground(Theme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
             }
         }

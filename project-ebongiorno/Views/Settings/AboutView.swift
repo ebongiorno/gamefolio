@@ -35,20 +35,19 @@ struct AboutView: View {
             .listRowBackground(Color.gray.opacity(0.2))
         }
         .font(.custom("Jersey25-Regular", size: 18))
-        .foregroundColor(.white)
+        .foregroundColor(.primary)
         .scrollContentBackground(.hidden)
-        .background(Color.black.ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("About")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     private func infoRow(_ label: String, _ value: String) -> some View {
         HStack {
             Text(label)
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
             Spacer()
             Text(value)
                 .foregroundColor(.gray)

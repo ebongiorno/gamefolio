@@ -38,7 +38,7 @@ struct ChangeUsernameView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 12) {
                 Text("Username")
@@ -51,7 +51,7 @@ struct ChangeUsernameView: View {
                     TextField("", text: $username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.primary)
                 }
                 .padding()
                 .background(Color.gray.opacity(0.2))
@@ -69,9 +69,8 @@ struct ChangeUsernameView: View {
         }
         .navigationTitle("Change Username")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Save") {
@@ -81,7 +80,7 @@ struct ChangeUsernameView: View {
                     store.currentUser = user
                     dismiss()
                 }
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
                 .disabled(!canSave)
             }
         }
