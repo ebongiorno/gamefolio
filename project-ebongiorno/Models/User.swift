@@ -16,9 +16,14 @@ class User: ObservableObject, Identifiable, Equatable {
     @Published var name: String
     @Published var username: String
     @Published var bio: String = ""
+    @Published var avatarData: Data?
     private var password: String
     var passwordForPersistence: String {
         password
+    }
+
+    func updatePassword(_ newPassword: String) {
+        password = newPassword
     }
     
     //Statistics
@@ -56,6 +61,7 @@ class User: ObservableObject, Identifiable, Equatable {
         username: String,
         password: String,
         bio: String = "",
+        avatarData: Data? = nil,
         library: [Game] = [],
         playlists: [Playlist] = [],
         friends: [User] = []
@@ -65,6 +71,7 @@ class User: ObservableObject, Identifiable, Equatable {
         self.username = username
         self.password = password
         self.bio = bio
+        self.avatarData = avatarData
         self.library = library
         self.playlists = playlists
         self.friends = friends
