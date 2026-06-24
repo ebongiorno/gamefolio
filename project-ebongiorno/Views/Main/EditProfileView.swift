@@ -8,6 +8,7 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 struct EditProfileView: View {
     @EnvironmentObject var store: GamefolioStore
@@ -18,6 +19,8 @@ struct EditProfileView: View {
     @State private var name: String
     @State private var username: String
     @State private var bio: String
+    @State private var avatarData: Data?
+    @State private var photoItem: PhotosPickerItem?
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
 
@@ -26,6 +29,7 @@ struct EditProfileView: View {
         _name = State(initialValue: user.name)
         _username = State(initialValue: user.username)
         _bio = State(initialValue: user.bio)
+        _avatarData = State(initialValue: user.avatarData)
     }
 
     private var canSave: Bool {
@@ -40,6 +44,20 @@ struct EditProfileView: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Edit Profile")
                     .modifier(fontMod(size: 35))
+
+                // Avatar
+                VStack(spacing: 10) {
+                    AvatarView(data: avatarData, size: 90)
+                    PhotosPicker(selection: $photoItem, matching: .images) {
+                        Text("Change Photo")
+                            .font(.custom("Jersey25-Regular", size: 18))
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 8)
+                            .background(Capsule().fill(navy))
+                    }
+                    .foregroundColor(.white)
+                }
+                .frame(maxWidth: .infinity)
 
                 field(label: "Name", text: $name)
                 field(label: "Username", text: $username)
@@ -74,6 +92,7 @@ struct EditProfileView: View {
                         user.name = name.trimmingCharacters(in: .whitespaces)
                         user.username = username.trimmingCharacters(in: .whitespaces)
                         user.bio = bio
+                        user.avatarData = avatarData
                         // ProfileView observes the store, not this User, so poke
                         // the store's publisher to refresh the header after save.
                         store.currentUser = user
@@ -88,6 +107,12 @@ struct EditProfileView: View {
                 }
             }
             .padding()
+        }
+        .task(id: photoItem) {
+            if let item = photoItem,
+               let data = try? await item.loadTransferable(type: Data.self) {
+                avatarData = data
+            }
         }
     }
 

@@ -62,9 +62,7 @@ struct ProfileView: View {
 
                 // Header
                 VStack(spacing: 4) {
-                    Image(systemName: "person.crop.circle.fill")
-                        .font(.system(size: 70))
-                        .foregroundColor(.white)
+                    AvatarView(data: user.avatarData, size: 70)
 
                     Text(user.name)
                         .modifier(fontMod(size: 35))
@@ -193,9 +191,7 @@ struct ProfileView: View {
             } else {
                 ForEach(user.friends) { friend in
                     HStack(spacing: 12) {
-                        Image(systemName: "person.crop.circle.fill")
-                            .font(.system(size: 36))
-                            .foregroundColor(.white)
+                        AvatarView(data: friend.avatarData, size: 36)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(friend.name)
                                 .modifier(fontMod(size: 20))
@@ -259,9 +255,7 @@ struct ProfileView: View {
     private func guestProfile(_ user: User) -> some View {
         VStack(spacing: 24) {
             VStack(spacing: 4) {
-                Image(systemName: "person.crop.circle.fill")
-                    .font(.system(size: 70))
-                    .foregroundColor(.white)
+                AvatarView(data: user.avatarData, size: 70)
 
                 Text(user.name)
                     .modifier(fontMod(size: 35))

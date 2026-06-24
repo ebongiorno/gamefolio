@@ -17,9 +17,7 @@ struct AccountSettingsView: View {
             if let user = store.currentUser {
                 Section {
                     HStack(spacing: 12) {
-                        Image(systemName: "person.crop.circle.fill")
-                            .font(.system(size: 44))
-                            .foregroundColor(.white)
+                        AvatarView(data: user.avatarData, size: 44)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(user.name)
                                 .modifier(fontMod(size: 22))
@@ -52,6 +50,14 @@ struct AccountSettingsView: View {
                             EditProfileView(user: user)
                         } label: {
                             Text("Edit Profile")
+                                .font(.custom("Jersey25-Regular", size: 18))
+                                .foregroundColor(.white)
+                        }
+
+                        NavigationLink {
+                            ChangePasswordView(user: user)
+                        } label: {
+                            Text("Change Password")
                                 .font(.custom("Jersey25-Regular", size: 18))
                                 .foregroundColor(.white)
                         }
