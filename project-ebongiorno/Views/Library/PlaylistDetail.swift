@@ -41,7 +41,11 @@ struct PlaylistDetailView: View {
                                 Text("by \(game.dev)")
                                     .font(.caption)
                                     .foregroundColor(.gray)
-                                
+
+                                Text(game.genre.rawValue)
+                                    .font(.caption)
+                                    .foregroundColor(.gray)
+
                                 HStack(spacing: 2) {
                                     ForEach(0..<game.rating, id: \.self) { _ in
                                         Image(systemName: "star.fill")

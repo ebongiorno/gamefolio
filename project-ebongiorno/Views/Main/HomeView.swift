@@ -43,6 +43,9 @@ struct HomeView: View {
                                     Text("by \(game.dev)")
                                         .font(.custom("Jersey25-Regular", size: 14))
                                         .foregroundColor(.gray)
+                                    Text(game.genre.rawValue)
+                                        .font(.custom("Jersey25-Regular", size: 14))
+                                        .foregroundColor(.gray)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding()
