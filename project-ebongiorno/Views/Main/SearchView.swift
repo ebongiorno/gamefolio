@@ -55,7 +55,11 @@ struct SearchView: View {
                                 Spacer()
 
                                 Button {
-                                    store.currentUser?.addToLibrary(game)
+                                    if let user = store.currentUser {
+                                        user.addToLibrary(game)
+                                        store.currentUser = user   // nudge
+                                        store.persistGuest()
+                                    }
                                 } label: {
                                     Image(systemName: "plus.circle.fill")
                                         .font(.system(size: 26))

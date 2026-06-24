@@ -26,8 +26,8 @@ struct HomeView: View {
                         .padding(.horizontal)
                         .padding(.top)
 
-                    // Personal shelves (logged-in only, hidden when empty)
-                    if store.isLoggedIn, let user = store.currentUser {
+                    // Personal shelves (hidden when empty)
+                    if let user = store.currentUser {
                         if !user.playlists.isEmpty {
                             shelf("Your Playlists") {
                                 PlaylistListView(title: "Your Playlists", playlists: user.playlists)
@@ -217,7 +217,7 @@ struct HomeView: View {
     // MARK: - Data
 
     private var headerText: String {
-        if store.isLoggedIn, let name = store.currentUser?.name, !name.isEmpty {
+        if let name = store.currentUser?.name, !name.isEmpty {
             return "Welcome, \(name)"
         }
         return "Discover Games"

@@ -14,15 +14,10 @@ struct AddToPlaylistButton: View {
     @EnvironmentObject var store: GamefolioStore
     let game: Game
     @State private var showingPicker = false
-    @State private var showingLogin = false
 
     var body: some View {
         Button {
-            if store.isLoggedIn {
-                showingPicker = true
-            } else {
-                showingLogin = true
-            }
+            showingPicker = true
         } label: {
             Image(systemName: "plus.circle.fill")
                 .font(.system(size: 24))
@@ -32,10 +27,6 @@ struct AddToPlaylistButton: View {
         .buttonStyle(.plain)
         .sheet(isPresented: $showingPicker) {
             AddToPlaylistSheet(game: game)
-                .environmentObject(store)
-        }
-        .sheet(isPresented: $showingLogin) {
-            LoginView()
                 .environmentObject(store)
         }
     }

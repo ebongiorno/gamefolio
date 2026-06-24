@@ -56,6 +56,7 @@ class GamefolioStore: ObservableObject {
             )
             self.guest = guest
             self.currentUser = guest
+            loadGuestData(into: guest)
 
             return
         }
@@ -80,6 +81,7 @@ class GamefolioStore: ObservableObject {
         let guest = User(name: "Guest", username: "guest", password: "")
         self.guest = guest
         self.currentUser = guest
+        loadGuestData(into: guest)
     }
 
     func login(username: String, password: String) -> Bool {
@@ -92,6 +94,21 @@ class GamefolioStore: ObservableObject {
     func register(name: String, username: String, password: String) -> Bool {
         guard !users.contains(where: { $0.username == username }) else { return false }
         let user = User(name: name, username: username, password: password)
+
+        // Carry the guest's local work (bio, avatar, library, playlists) into
+        // the new account, then reset the guest so it starts fresh.
+        user.bio = guest.bio
+        user.avatarData = guest.avatarData
+        user.library = guest.library
+        user.playlists = guest.playlists
+        guest.name = "Guest"
+        guest.username = "guest"
+        guest.bio = ""
+        guest.avatarData = nil
+        guest.library = []
+        guest.playlists = []
+        persistGuest()
+
         users.append(user)
         currentUser = user
         return true
@@ -135,4 +152,80 @@ class GamefolioStore: ObservableObject {
         )
         JSONDataManager.shared.save(database)
     }
+
+    // MARK: - Guest persistence (local, UserDefaults — the @AppStorage backing)
+    // The guest is a first-class local profile: anyone can build a library and
+    // playlists without an account, and it survives relaunches. Real accounts use
+    // the separate JSON layer above.
+
+    private static let guestDefaultsKey = "guestData"
+
+    func persistGuest() {
+        let snapshot = GuestSnapshot(
+            name: guest.name,
+            bio: guest.bio,
+            avatarData: guest.avatarData,
+            library: guest.library.map(GameSnapshot.init),
+            playlists: guest.playlists.map(PlaylistSnapshot.init)
+        )
+        if let data = try? JSONEncoder().encode(snapshot) {
+            UserDefaults.standard.set(data, forKey: Self.guestDefaultsKey)
+        }
+    }
+
+    private func loadGuestData(into user: User) {
+        guard let data = UserDefaults.standard.data(forKey: Self.guestDefaultsKey),
+              let snapshot = try? JSONDecoder().decode(GuestSnapshot.self, from: data)
+        else { return }
+        user.name = snapshot.name
+        user.bio = snapshot.bio
+        user.avatarData = snapshot.avatarData
+        user.library = snapshot.library.map(\.game)
+        user.playlists = snapshot.playlists.map(\.playlist)
+    }
+}
+
+// MARK: - Codable snapshots for guest persistence
+
+private struct GameSnapshot: Codable {
+    var id: UUID
+    var title: String
+    var dev: String
+    var hours: Double
+    var rating: Int
+    var genre: Genre
+    var imageName: String?
+
+    init(_ g: Game) {
+        id = g.id; title = g.title; dev = g.dev
+        hours = g.hours; rating = g.rating; genre = g.genre; imageName = g.imageName
+    }
+
+    var game: Game {
+        Game(id: id, title, by: dev, hours: hours, rating: rating, genre: genre, imageName: imageName)
+    }
+}
+
+private struct PlaylistSnapshot: Codable {
+    var id: UUID
+    var title: String
+    var description: String
+    var games: [GameSnapshot]
+
+    init(_ p: Playlist) {
+        id = p.id; title = p.title; description = p.description
+        games = p.games.map(GameSnapshot.init)
+    }
+
+    var playlist: Playlist {
+        Playlist(id: id, title: title, description: description, games: games.map(\.game))
+    }
+}
+
+private struct GuestSnapshot: Codable {
+    var name: String
+    var bio: String
+    var avatarData: Data?
+    var library: [GameSnapshot]
+    var playlists: [PlaylistSnapshot]
 }

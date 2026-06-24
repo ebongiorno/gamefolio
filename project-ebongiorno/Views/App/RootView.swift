@@ -12,9 +12,17 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject var store: GamefolioStore
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         MainTabView()
+            .onChange(of: scenePhase) { phase in
+                // Persist the guest's library/playlists whenever the app leaves
+                // the foreground (covers changes made anywhere, e.g. Create).
+                if phase != .active {
+                    store.persistGuest()
+                }
+            }
     }
 }
 

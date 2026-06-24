@@ -15,7 +15,6 @@ struct GameDetailView: View {
     let game: Game
 
     @State private var showingPicker = false
-    @State private var showingLogin = false
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
 
@@ -65,8 +64,7 @@ struct GameDetailView: View {
                         detailRow("Hours Played", String(format: "%.0f", game.hours))
 
                         Button {
-                            if store.isLoggedIn { showingPicker = true }
-                            else { showingLogin = true }
+                            showingPicker = true
                         } label: {
                             Text("Add to Playlist")
                                 .modifier(fontMod(size: 20))
@@ -89,10 +87,6 @@ struct GameDetailView: View {
         .toolbarColorScheme(.dark, for: .navigationBar)
         .sheet(isPresented: $showingPicker) {
             AddToPlaylistSheet(game: game)
-                .environmentObject(store)
-        }
-        .sheet(isPresented: $showingLogin) {
-            LoginView()
                 .environmentObject(store)
         }
     }

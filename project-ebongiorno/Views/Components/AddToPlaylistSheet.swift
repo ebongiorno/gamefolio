@@ -118,6 +118,7 @@ struct AddToPlaylistSheet: View {
         if !playlist.games.contains(where: { $0.id == game.id }) {
             playlist.games.append(game)
             store.currentUser = user   // nudge so counts refresh
+            store.persistGuest()
         }
         dismiss()
     }
@@ -126,6 +127,7 @@ struct AddToPlaylistSheet: View {
         guard let user = store.currentUser, !trimmedName.isEmpty else { return }
         user.addPlaylist(Playlist(title: trimmedName, games: [game]))
         store.currentUser = user
+        store.persistGuest()
         dismiss()
     }
 }

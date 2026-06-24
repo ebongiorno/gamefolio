@@ -96,6 +96,7 @@ struct EditProfileView: View {
                         // ProfileView observes the store, not this User, so poke
                         // the store's publisher to refresh the header after save.
                         store.currentUser = user
+                        store.persistGuest()   // persist if this is the guest
                         dismiss()
                     }
                     .modifier(fontMod(size: 18))
