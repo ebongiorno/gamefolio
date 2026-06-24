@@ -84,7 +84,15 @@ struct ProfileView: View {
 
                 // Share / Edit
                 HStack(spacing: 12) {
-                    actionButton("Share Profile") { /* coming soon */ }
+                    ShareLink(item: profileShareText(user)) {
+                        Text("Share Profile")
+                            .font(.custom("Jersey25-Regular", size: 18))
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 8)
+                            .background(Capsule().fill(navy))
+                    }
+                    .foregroundColor(.white)
+
                     actionButton("Edit Profile") { showingEditProfile = true }
                 }
 
@@ -149,25 +157,34 @@ struct ProfileView: View {
                 emptyText("No playlists yet.")
             } else {
                 ForEach(user.playlists) { playlist in
-                    NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(playlist.title)
-                                    .modifier(fontMod(size: 20))
-                                Text("\(playlist.games.count) games")
-                                    .font(.custom("Jersey25-Regular", size: 14))
+                    HStack(spacing: 12) {
+                        NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(playlist.title)
+                                        .modifier(fontMod(size: 20))
+                                    Text("\(playlist.games.count) games")
+                                        .font(.custom("Jersey25-Regular", size: 14))
+                                        .foregroundColor(.gray)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
                                     .foregroundColor(.gray)
                             }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .foregroundColor(.gray)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                         }
-                        .padding()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.gray.opacity(0.2))
-                        .cornerRadius(12)
+                        .buttonStyle(.plain)
+
+                        ShareLink(item: playlistShareText(playlist)) {
+                            Image(systemName: "square.and.arrow.up")
+                                .foregroundColor(.white)
+                        }
                     }
-                    .buttonStyle(.plain)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(12)
                 }
             }
         }
@@ -269,6 +286,17 @@ struct ProfileView: View {
                 .background(Capsule().fill(navy))
         }
         .foregroundColor(.white)
+    }
+
+    private func profileShareText(_ user: User) -> String {
+        var text = "Check out \(user.name) (@\(user.username)) on GameFolio!"
+        if !user.bio.isEmpty { text += " \(user.bio)" }
+        text += " \(user.playlistsCreated) playlists · \(user.gamesPlayed) games."
+        return text
+    }
+
+    private func playlistShareText(_ playlist: Playlist) -> String {
+        "Check out my \"\(playlist.title)\" playlist on GameFolio — \(playlist.games.count) games!"
     }
 
     private func emptyText(_ message: String) -> some View {
