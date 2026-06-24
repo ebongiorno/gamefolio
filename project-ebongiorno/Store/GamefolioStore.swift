@@ -29,12 +29,12 @@ class GamefolioStore: ObservableObject {
 
     init() {
         let sample = [
-            Game("Hollow Knight", by: "Team Cherry", hours: 32, rating: 5, genre: .adventure),
-            Game("Stardew Valley", by: "ConcernedApe", hours: 80, rating: 5, genre: .simulation),
-            Game("Hades", by: "Supergiant", hours: 45, rating: 5, genre: .action),
-            Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4, genre: .platformer),
-            Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5, genre: .rpg),
-            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle)
+            Game("Hollow Knight", by: "Team Cherry", hours: 32, rating: 5, genre: .adventure, imageName: "hollowknight"),
+            Game("Stardew Valley", by: "ConcernedApe", hours: 80, rating: 5, genre: .simulation, imageName: "stardewvalley"),
+            Game("Hades", by: "Supergiant", hours: 45, rating: 5, genre: .action, imageName: "hades"),
+            Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4, genre: .platformer, imageName: "celeste"),
+            Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5, genre: .rpg, imageName: "eldenring"),
+            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle, imageName: "tetris")
         ]
         self.catalog = sample
 

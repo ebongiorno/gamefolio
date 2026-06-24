@@ -154,28 +154,31 @@ struct HomeView: View {
     }
 
     private func gameCard(_ game: Game) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack {
+        NavigationLink(destination: GameDetailView(game: game)) {
+            VStack(alignment: .leading, spacing: 6) {
+                GameArtView(game: game)
+                    .frame(width: 160, height: 90)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+
+                Text(game.title)
+                    .modifier(fontMod(size: 16))
+                    .lineLimit(1)
                 Text(game.genre.rawValue)
                     .font(.custom("Jersey25-Regular", size: 12))
                     .foregroundColor(.gray)
-                Spacer()
-                AddToLibraryButton(game: game)
+                    .lineLimit(1)
+                stars(game.rating)
             }
-            Spacer(minLength: 0)
-            Text(game.title)
-                .modifier(fontMod(size: 18))
-                .lineLimit(2)
-            Text("by \(game.dev)")
-                .font(.custom("Jersey25-Regular", size: 13))
-                .foregroundColor(.gray)
-                .lineLimit(1)
-            stars(game.rating)
+            .padding(8)
+            .frame(width: 176, alignment: .leading)
+            .background(Color.gray.opacity(0.2))
+            .cornerRadius(12)
         }
-        .padding()
-        .frame(width: 160, height: 140, alignment: .leading)
-        .background(Color.gray.opacity(0.2))
-        .cornerRadius(12)
+        .buttonStyle(.plain)
+        .overlay(alignment: .topTrailing) {
+            AddToPlaylistButton(game: game)
+                .padding(12)
+        }
     }
 
     private func stars(_ rating: Int) -> some View {
