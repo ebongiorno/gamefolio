@@ -49,6 +49,7 @@ class GamefolioStore: ObservableObject {
         self.guest = guest
         self.currentUser = guest
         loadGuestData(into: guest)
+        restoreSession()   // re-enter the last logged-in account, if any
     }
 
     // Starter data on first launch (before anything is persisted). All three are
@@ -102,6 +103,7 @@ class GamefolioStore: ObservableObject {
         guard let match = users.first(where: { $0.username == username }),
               match.checkPassword(password) else { return false }
         currentUser = match
+        saveSession()
         return true
     }
 
@@ -124,11 +126,36 @@ class GamefolioStore: ObservableObject {
 
         users.append(user)
         currentUser = user
+        saveSession()
         persist()   // saves the cleared guest + the new account
         return true
     }
 
-    func logout() { currentUser = guest }
+    func logout() {
+        currentUser = guest
+        saveSession()   // clears the saved session (guest isn't a real account)
+    }
+
+    // MARK: - Session (remember the logged-in account across launches)
+    // Stores the current real account's id in UserDefaults so relaunching
+    // re-enters that account instead of dropping back to the guest.
+
+    private static let sessionKey = "loggedInUserID"
+
+    private func saveSession() {
+        if let user = currentUser, user !== guest {
+            UserDefaults.standard.set(user.id.uuidString, forKey: Self.sessionKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: Self.sessionKey)
+        }
+    }
+
+    private func restoreSession() {
+        guard let idString = UserDefaults.standard.string(forKey: Self.sessionKey),
+              let id = UUID(uuidString: idString),
+              let user = users.first(where: { $0.id == id }) else { return }
+        currentUser = user
+    }
 
     // MARK: - Friends (local, mutual)
     // Friends are other real accounts in `users`. Adding is instant and mutual:
