@@ -17,6 +17,9 @@ class GamefolioStore: ObservableObject {
     @Published var catalog: [Game]
     @Published var currentUser: User?
 
+    // A playlist the app should open, set from a gamefolio://playlist/<id> link.
+    @Published var deepLinkPlaylistID: UUID?
+
     // A throwaway browsing account used before anyone logs in. The app opens
     // straight into the tabs as this guest; logging in swaps it for a real user.
     let guest: User
@@ -34,7 +37,9 @@ class GamefolioStore: ObservableObject {
             Game("Hades", by: "Supergiant", hours: 45, rating: 5, genre: .action, imageName: "hades"),
             Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4, genre: .platformer, imageName: "celeste"),
             Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5, genre: .rpg, imageName: "eldenring"),
-            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle, imageName: "tetris")
+            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle, imageName: "tetris"),
+            Game("Undertale", by: "Toby Fox", hours: 20, rating: 5, genre: .rpg, imageName: "undertale"),
+            Game("Deltarune", by: "Toby Fox", hours: 15, rating: 5, genre: .rpg, imageName: "deltarune")
         ]
         self.catalog = sample
 
@@ -67,6 +72,9 @@ class GamefolioStore: ObservableObject {
         test.addPlaylist(Playlist(title: "Quick Picks",
                                    description: "One and done",
                                    games: [sample[5]]))
+        test.addPlaylist(Playlist(title: "best games of all time",
+                                   description: "Toby Fox supremacy",
+                                   games: [sample[6], sample[7]]))
 
         let emily = User(name: "Emily Bongiorno", username: "emilyplays", password: "123")
         emily.bio = "RPG lifer. Currently lost in Elden Ring."
@@ -134,6 +142,11 @@ class GamefolioStore: ObservableObject {
     func logout() {
         currentUser = guest
         saveSession()   // clears the saved session (guest isn't a real account)
+    }
+
+    // Deep links only open your own playlists (data is local to this device).
+    func myPlaylist(_ id: UUID) -> Playlist? {
+        currentUser?.playlists.first { $0.id == id }
     }
 
     // MARK: - Session (remember the logged-in account across launches)

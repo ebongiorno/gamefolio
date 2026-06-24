@@ -23,29 +23,14 @@ struct LoginView: View {
                 VStack(spacing: 25) {
 
                     //Header
-                    HStack {
-                        ZStack {
-                            Image(systemName: "bookmark.fill")
-                                .font(.system(size: 28))
-                                .foregroundColor(.primary)
+                    VStack(spacing: 8) {
+                        Image("logo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 96, height: 96)
 
-                            Image(systemName: "bookmark.fill")
-                                .font(.system(size: 24))
-                                .foregroundColor(Color(red: 0.02, green: 0.09, blue: 0.33))
-                        }
-                        // Spacer()
                         Text("GameFolio")
                             .modifier(fontMod(size: 40))
-                        //Spacer()
-                        ZStack {
-                            Image(systemName: "bookmark.fill")
-                                .font(.system(size: 28))
-                                .foregroundColor(.primary)
-
-                            Image(systemName: "bookmark.fill")
-                                .font(.system(size: 24))
-                                .foregroundColor(Color(red: 0.02, green: 0.09, blue: 0.33))
-                        }
                     }
                     .padding(.horizontal)
 

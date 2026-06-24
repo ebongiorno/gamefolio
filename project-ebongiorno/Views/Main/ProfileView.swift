@@ -109,14 +109,14 @@ struct ProfileView: View {
 
                 // Stats
                 HStack(spacing: 16) {
-                    statCard(value: user.playlistsCreated, label: "Playlists")
-                    statCard(value: user.gamesPlayed, label: "Games")
-                    statCard(value: user.friends.count, label: "Friends")
+                    StatCardView(value: user.playlistsCreated, label: "Playlists")
+                    StatCardView(value: user.gamesPlayed, label: "Games")
+                    StatCardView(value: user.friends.count, label: "Friends")
                 }
 
                 // Favorite game
                 if let favorite = favoriteGame(user) {
-                    favoriteGameCard(favorite)
+                    FavoriteGameCardView(game: favorite)
                 }
 
                 // Section switcher
@@ -172,34 +172,7 @@ struct ProfileView: View {
                 emptyText("No playlists yet.")
             } else {
                 ForEach(user.playlists) { playlist in
-                    HStack(spacing: 12) {
-                        NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(playlist.title)
-                                        .modifier(fontMod(size: 20))
-                                    Text("\(playlist.games.count) games")
-                                        .font(.custom("Jersey25-Regular", size: 14))
-                                        .foregroundColor(.gray)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .foregroundColor(.gray)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-
-                        ShareLink(item: playlistShareText(playlist)) {
-                            Image(systemName: "square.and.arrow.up")
-                                .foregroundColor(.primary)
-                        }
-                    }
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(12)
+                    PlaylistRowView(playlist: playlist, editable: true)
                 }
             }
         }
@@ -258,40 +231,6 @@ struct ProfileView: View {
         }
     }
 
-    private func favoriteGameCard(_ game: Game) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Favorite Game")
-                .font(.custom("Jersey25-Regular", size: 16))
-                .foregroundColor(.gray)
-
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(game.title)
-                        .font(.custom("Jersey25-Regular", size: 22))
-                        .foregroundColor(.white)   // on navy accent
-                    Text("by \(game.dev)")
-                        .font(.custom("Jersey25-Regular", size: 14))
-                        .foregroundColor(.gray)
-                    Text(game.genre.rawValue)
-                        .font(.custom("Jersey25-Regular", size: 14))
-                        .foregroundColor(.gray)
-                }
-                Spacer()
-                HStack(spacing: 2) {
-                    ForEach(0..<game.rating, id: \.self) { _ in
-                        Image(systemName: "star.fill")
-                            .foregroundColor(.yellow)
-                            .font(.caption)
-                    }
-                }
-            }
-        }
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(navy)
-        .cornerRadius(12)
-    }
-
     // Friends are the one guest-gated feature.
     private var friendsLockedPrompt: some View {
         VStack(spacing: 12) {
@@ -320,21 +259,6 @@ struct ProfileView: View {
 
     // MARK: - Reusable pieces
 
-    private func statCard(value: Int, label: String) -> some View {
-        VStack(spacing: 4) {
-            Text("\(value)")
-                .font(.custom("Jersey25-Regular", size: 30))
-                .foregroundColor(.white)   // on navy accent
-            Text(label)
-                .font(.custom("Jersey25-Regular", size: 16))
-                .foregroundColor(.gray)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .background(navy)
-        .cornerRadius(12)
-    }
-
     private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
@@ -351,10 +275,6 @@ struct ProfileView: View {
         if !user.bio.isEmpty { text += " \(user.bio)" }
         text += " \(user.playlistsCreated) playlists · \(user.gamesPlayed) games."
         return text
-    }
-
-    private func playlistShareText(_ playlist: Playlist) -> String {
-        "Check out my \"\(playlist.title)\" playlist on GameFolio — \(playlist.games.count) games!"
     }
 
     private func emptyText(_ message: String) -> some View {

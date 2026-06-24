@@ -132,7 +132,7 @@ struct HomeView: View {
     }
 
     private func playlistCard(_ playlist: Playlist) -> some View {
-        NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
+        NavigationLink(destination: PlaylistDetailView(playlist: playlist, editable: true)) {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: "music.note.list")
                     .font(.system(size: 26))
