@@ -90,10 +90,10 @@ struct CreatePlaylistView: View {
                             HStack {
                                 Text("\(number)")
                                 Image(systemName: "star.fill")
-                                    .foregroundColor(.yellow)
+                                    .tint(.yellow)
                             }.tag(number)
                         }
-                    }
+                    }.tint(.white)
                     .pickerStyle(.menu)
                     .frame(width: 250)
                     .foregroundColor(.white)

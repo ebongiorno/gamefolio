@@ -10,13 +10,16 @@ import Combine
 
 class User: ObservableObject, Identifiable, Equatable {
     
-    let id = UUID()
+    let id: UUID
     
     //Basic account information
     @Published var name: String
     @Published var username: String
     @Published var bio: String = ""
     private var password: String
+    var passwordForPersistence: String {
+        password
+    }
     
     //Statistics
     var gamesPlayed: Int {
@@ -33,10 +36,12 @@ class User: ObservableObject, Identifiable, Equatable {
     
     //Initializer
     init(
+        id: UUID = UUID(),
         name: String,
         username: String,
         password: String
     ) {
+        self.id = id
         self.name = name
         self.username = username
         self.password = password
@@ -46,6 +51,7 @@ class User: ObservableObject, Identifiable, Equatable {
 
     //Overload for testing
     init(
+        id: UUID = UUID(),
         name: String,
         username: String,
         password: String,
@@ -54,6 +60,7 @@ class User: ObservableObject, Identifiable, Equatable {
         playlists: [Playlist] = [],
         friends: [User] = []
     ) {
+        self.id = id
         self.name = name
         self.username = username
         self.password = password

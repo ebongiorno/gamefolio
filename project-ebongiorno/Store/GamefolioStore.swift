@@ -38,6 +38,29 @@ class GamefolioStore: ObservableObject {
         ]
         self.catalog = sample
 
+        //JSON loading data here
+        if let database = JSONDataManager.shared.load() {
+            self.users = database.users.map {
+                User(
+                    id: $0.id,
+                    name: $0.name,
+                    username: $0.username,
+                    password: $0.password
+                )
+            }
+            
+            let guest = User(
+                name: "Guest",
+                username: "guest",
+                password: ""
+            )
+            self.guest = guest
+            self.currentUser = guest
+
+            return
+        }
+        //END of JSON loading data
+        
         let test = User(name: "Test", username: "test", password: "123")
         test.bio = "Cozy-game enjoyer & FPS goblin. Always taking recs."
         test.library = Array(sample.prefix(4))
@@ -75,4 +98,41 @@ class GamefolioStore: ObservableObject {
     }
 
     func logout() { currentUser = guest }
+    
+    private func savedGame(from game: Game) -> SavedGame {
+        SavedGame(
+            id: game.id,
+            title: game.title,
+            dev: game.dev,
+            hours: game.hours,
+            rating: game.rating
+        )
+    }
+    
+    private func savedPlaylist(from playlist: Playlist) -> SavedPlaylist {
+        SavedPlaylist(
+            id: playlist.id,
+            title: playlist.title,
+            description: playlist.description,
+            games: playlist.games.map(savedGame)
+        )
+    }
+    
+    private func savedUser(from user: User) -> SavedUser {
+        SavedUser(
+            id: user.id,
+            name: user.name,
+            username: user.username,
+            password: user.passwordForPersistence,
+            library: user.library.map(savedGame),
+            playlists: user.playlists.map(savedPlaylist)
+        )
+    }
+    
+    func saveUsers() {
+        let database = SavedDatabase(
+            users: users.map(savedUser)
+        )
+        JSONDataManager.shared.save(database)
+    }
 }
