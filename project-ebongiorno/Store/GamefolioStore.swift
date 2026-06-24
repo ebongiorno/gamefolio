@@ -38,30 +38,8 @@ class GamefolioStore: ObservableObject {
         ]
         self.catalog = sample
 
-        //JSON loading data here
-        if let database = JSONDataManager.shared.load() {
-            self.users = database.users.map {
-                User(
-                    id: $0.id,
-                    name: $0.name,
-                    username: $0.username,
-                    password: $0.password
-                )
-            }
-            
-            let guest = User(
-                name: "Guest",
-                username: "guest",
-                password: ""
-            )
-            self.guest = guest
-            self.currentUser = guest
-            loadGuestData(into: guest)
-
-            return
-        }
-        //END of JSON loading data
-        
+        // Seed accounts (real-account login is separate from persistence;
+        // the guest is the local profile we save/restore from disk).
         let test = User(name: "Test", username: "test", password: "123")
         test.bio = "Cozy-game enjoyer & FPS goblin. Always taking recs."
         test.library = Array(sample.prefix(4))
@@ -115,50 +93,12 @@ class GamefolioStore: ObservableObject {
     }
 
     func logout() { currentUser = guest }
-    
-    private func savedGame(from game: Game) -> SavedGame {
-        SavedGame(
-            id: game.id,
-            title: game.title,
-            dev: game.dev,
-            hours: game.hours,
-            rating: game.rating
-        )
-    }
-    
-    private func savedPlaylist(from playlist: Playlist) -> SavedPlaylist {
-        SavedPlaylist(
-            id: playlist.id,
-            title: playlist.title,
-            description: playlist.description,
-            games: playlist.games.map(savedGame)
-        )
-    }
-    
-    private func savedUser(from user: User) -> SavedUser {
-        SavedUser(
-            id: user.id,
-            name: user.name,
-            username: user.username,
-            password: user.passwordForPersistence,
-            library: user.library.map(savedGame),
-            playlists: user.playlists.map(savedPlaylist)
-        )
-    }
-    
-    func saveUsers() {
-        let database = SavedDatabase(
-            users: users.map(savedUser)
-        )
-        JSONDataManager.shared.save(database)
-    }
 
-    // MARK: - Guest persistence (local, UserDefaults — the @AppStorage backing)
+    // MARK: - Guest persistence (one JSON file via JSONDataManager)
     // The guest is a first-class local profile: anyone can build a library and
-    // playlists without an account, and it survives relaunches. Real accounts use
-    // the separate JSON layer above.
+    // playlists without an account, and it survives relaunches.
 
-    private static let guestDefaultsKey = "guestData"
+    private static let guestFile = "guest.json"
 
     func persistGuest() {
         let snapshot = GuestSnapshot(
@@ -168,14 +108,11 @@ class GamefolioStore: ObservableObject {
             library: guest.library.map(GameSnapshot.init),
             playlists: guest.playlists.map(PlaylistSnapshot.init)
         )
-        if let data = try? JSONEncoder().encode(snapshot) {
-            UserDefaults.standard.set(data, forKey: Self.guestDefaultsKey)
-        }
+        JSONDataManager.shared.save(snapshot, to: Self.guestFile)
     }
 
     private func loadGuestData(into user: User) {
-        guard let data = UserDefaults.standard.data(forKey: Self.guestDefaultsKey),
-              let snapshot = try? JSONDecoder().decode(GuestSnapshot.self, from: data)
+        guard let snapshot = JSONDataManager.shared.load(GuestSnapshot.self, from: Self.guestFile)
         else { return }
         user.name = snapshot.name
         user.bio = snapshot.bio
@@ -183,49 +120,4 @@ class GamefolioStore: ObservableObject {
         user.library = snapshot.library.map(\.game)
         user.playlists = snapshot.playlists.map(\.playlist)
     }
-}
-
-// MARK: - Codable snapshots for guest persistence
-
-private struct GameSnapshot: Codable {
-    var id: UUID
-    var title: String
-    var dev: String
-    var hours: Double
-    var rating: Int
-    var genre: Genre
-    var imageName: String?
-
-    init(_ g: Game) {
-        id = g.id; title = g.title; dev = g.dev
-        hours = g.hours; rating = g.rating; genre = g.genre; imageName = g.imageName
-    }
-
-    var game: Game {
-        Game(id: id, title, by: dev, hours: hours, rating: rating, genre: genre, imageName: imageName)
-    }
-}
-
-private struct PlaylistSnapshot: Codable {
-    var id: UUID
-    var title: String
-    var description: String
-    var games: [GameSnapshot]
-
-    init(_ p: Playlist) {
-        id = p.id; title = p.title; description = p.description
-        games = p.games.map(GameSnapshot.init)
-    }
-
-    var playlist: Playlist {
-        Playlist(id: id, title: title, description: description, games: games.map(\.game))
-    }
-}
-
-private struct GuestSnapshot: Codable {
-    var name: String
-    var bio: String
-    var avatarData: Data?
-    var library: [GameSnapshot]
-    var playlists: [PlaylistSnapshot]
 }
