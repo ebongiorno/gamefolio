@@ -16,6 +16,7 @@ struct RootView: View {
 
     var body: some View {
         MainTabView()
+            .preferredColorScheme(.dark)   // app is all-dark; stops light chrome flashing on tab switches
             .onChange(of: scenePhase) { phase in
                 // Persist whenever the app leaves the foreground (covers changes
                 // made anywhere, e.g. the Create screen).

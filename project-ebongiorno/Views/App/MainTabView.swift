@@ -12,6 +12,16 @@ import SwiftUI
 struct MainTabView: View {
     @EnvironmentObject var store: GamefolioStore
 
+    // Force an opaque black tab bar so it never flashes the system (light)
+    // background while switching tabs.
+    init() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = .black
+        UITabBar.appearance().standardAppearance = appearance
+        UITabBar.appearance().scrollEdgeAppearance = appearance
+    }
+
     var body: some View {
         TabView {
             HomeView()
