@@ -31,8 +31,6 @@ struct PlaylistRowView: View {
                             .foregroundColor(.gray)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right")
-                        .foregroundColor(.gray)
                 }
                 .contentShape(Rectangle())
             }
