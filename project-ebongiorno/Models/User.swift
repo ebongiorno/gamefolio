@@ -15,6 +15,7 @@ class User: ObservableObject, Identifiable, Equatable {
     //Basic account information
     @Published var name: String
     @Published var username: String
+    @Published var bio: String = ""
     private var password: String
     var passwordForPersistence: String {
         password
@@ -54,6 +55,7 @@ class User: ObservableObject, Identifiable, Equatable {
         name: String,
         username: String,
         password: String,
+        bio: String = "",
         library: [Game] = [],
         playlists: [Playlist] = [],
         friends: [User] = []
@@ -62,6 +64,7 @@ class User: ObservableObject, Identifiable, Equatable {
         self.name = name
         self.username = username
         self.password = password
+        self.bio = bio
         self.library = library
         self.playlists = playlists
         self.friends = friends

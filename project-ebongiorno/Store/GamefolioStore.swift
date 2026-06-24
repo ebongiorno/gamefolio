@@ -62,10 +62,19 @@ class GamefolioStore: ObservableObject {
         //END of JSON loading data
         
         let test = User(name: "Test", username: "test", password: "123")
+        test.bio = "Cozy-game enjoyer & FPS goblin. Always taking recs."
         test.library = Array(sample.prefix(4))
         test.addPlaylist(Playlist(title: "Cozy nights",
                                    description: "Relaxing picks",
                                    games: [sample[1], sample[3]]))
+        test.addPlaylist(Playlist(title: "Boss Rush",
+                                   description: "Hard-hitting action",
+                                   games: [sample[2], sample[4]]))
+        test.addPlaylist(Playlist(title: "Quick Picks",
+                                   description: "One and done",
+                                   games: [sample[5]]))
+        test.addFriend(User(name: "Emily Bongiorno", username: "emilyplays", password: ""))
+        test.addFriend(User(name: "Emma Lopez", username: "emmagames", password: ""))
         self.users = [test]
 
         let guest = User(name: "Guest", username: "guest", password: "")
