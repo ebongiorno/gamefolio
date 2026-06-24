@@ -12,6 +12,7 @@ import SwiftUI
 struct ProfileView: View {
     @EnvironmentObject var store: GamefolioStore
     @State private var showingLogin = false
+    @State private var showingEditProfile = false
     @State private var section: ProfileSection = .playlists
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
@@ -84,7 +85,7 @@ struct ProfileView: View {
                 // Share / Edit
                 HStack(spacing: 12) {
                     actionButton("Share Profile") { /* coming soon */ }
-                    actionButton("Edit Profile") { /* coming soon */ }
+                    actionButton("Edit Profile") { showingEditProfile = true }
                 }
 
                 // Stats
@@ -133,6 +134,10 @@ struct ProfileView: View {
                 .padding()
             }
             .background(Color.black)
+        }
+        .sheet(isPresented: $showingEditProfile) {
+            EditProfileView(user: user)
+                .environmentObject(store)
         }
     }
 
