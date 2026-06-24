@@ -68,12 +68,12 @@ struct SearchView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             if !playlistResults.isEmpty {
                                 sectionHeader("Playlists")
-                                ForEach(playlistResults) { playlistRow($0) }
+                                ForEach(playlistResults) { PlaylistRowView(playlist: $0, editable: true) }
                             }
 
                             if !gameResults.isEmpty {
                                 sectionHeader("Games")
-                                ForEach(gameResults) { gameRow($0) }
+                                ForEach(gameResults) { GameRowView(game: $0) }
                             }
 
                             if playlistResults.isEmpty && gameResults.isEmpty {
@@ -102,59 +102,6 @@ struct SearchView: View {
             .foregroundColor(.gray)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.top, 4)
-    }
-
-    private func gameRow(_ game: Game) -> some View {
-        HStack(spacing: 12) {
-            NavigationLink(destination: GameDetailView(game: game)) {
-                HStack(spacing: 12) {
-                    GameArtView(game: game)
-                        .frame(width: 50, height: 50)
-                        .clipShape(RoundedRectangle(cornerRadius: 8))
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(game.title)
-                            .modifier(fontMod(size: 20))
-                        Text("by \(game.dev)")
-                            .font(.custom("Jersey25-Regular", size: 14))
-                            .foregroundColor(.gray)
-                    }
-                    Spacer()
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            AddToPlaylistButton(game: game)
-        }
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.gray.opacity(0.2))
-        .cornerRadius(12)
-    }
-
-    private func playlistRow(_ playlist: Playlist) -> some View {
-        NavigationLink(destination: PlaylistDetailView(playlist: playlist, editable: true)) {
-            HStack(spacing: 12) {
-                Image(systemName: "music.note.list")
-                    .font(.system(size: 22))
-                    .foregroundColor(.primary)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(playlist.title)
-                        .modifier(fontMod(size: 20))
-                    Text("\(playlist.games.count) games")
-                        .font(.custom("Jersey25-Regular", size: 14))
-                        .foregroundColor(.gray)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundColor(.gray)
-            }
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.gray.opacity(0.2))
-            .cornerRadius(12)
-        }
-        .buttonStyle(.plain)
     }
 
     // MARK: - Genre filter bar (bottom)

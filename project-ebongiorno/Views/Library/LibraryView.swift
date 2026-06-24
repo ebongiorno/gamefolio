@@ -51,7 +51,7 @@ struct LibraryView: View {
                         // Swipe a row to Delete or Edit (rename).
                         List {
                             ForEach(user.playlists) { playlist in
-                                LibraryPlaylistRow(playlist: playlist)
+                                PlaylistRowView(playlist: playlist, editable: true)
                                     .listRowBackground(Color.clear)
                                     .listRowSeparator(.hidden)
                                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
@@ -94,31 +94,6 @@ struct LibraryView: View {
     private func deleteAt(_ offsets: IndexSet) {
         user.playlists.remove(atOffsets: offsets)
         store.persist()
-    }
-}
-
-// Observes the playlist so a rename refreshes the row title.
-private struct LibraryPlaylistRow: View {
-    @ObservedObject var playlist: Playlist
-
-    var body: some View {
-        NavigationLink {
-            PlaylistDetailView(playlist: playlist, editable: true)
-        } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(playlist.title)
-                    .font(.custom("Jersey25-Regular", size: 18))
-                    .foregroundColor(.primary)
-
-                Text("\(playlist.games.count) games")
-                    .font(.custom("Jersey25-Regular", size: 14))
-                    .foregroundColor(.gray)
-            }
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.gray.opacity(0.2))
-            .cornerRadius(12)
-        }
     }
 }
 

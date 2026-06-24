@@ -34,7 +34,9 @@ class GamefolioStore: ObservableObject {
             Game("Hades", by: "Supergiant", hours: 45, rating: 5, genre: .action, imageName: "hades"),
             Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4, genre: .platformer, imageName: "celeste"),
             Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5, genre: .rpg, imageName: "eldenring"),
-            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle, imageName: "tetris")
+            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle, imageName: "tetris"),
+            Game("Undertale", by: "Toby Fox", hours: 20, rating: 5, genre: .rpg, imageName: "undertale"),
+            Game("Deltarune", by: "Toby Fox", hours: 15, rating: 5, genre: .rpg, imageName: "deltarune")
         ]
         self.catalog = sample
 
@@ -67,6 +69,9 @@ class GamefolioStore: ObservableObject {
         test.addPlaylist(Playlist(title: "Quick Picks",
                                    description: "One and done",
                                    games: [sample[5]]))
+        test.addPlaylist(Playlist(title: "best games of all time",
+                                   description: "Toby Fox supremacy",
+                                   games: [sample[6], sample[7]]))
 
         let emily = User(name: "Emily Bongiorno", username: "emilyplays", password: "123")
         emily.bio = "RPG lifer. Currently lost in Elden Ring."

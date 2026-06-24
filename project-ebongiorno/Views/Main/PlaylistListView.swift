@@ -25,28 +25,7 @@ struct PlaylistListView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         ForEach(playlists) { playlist in
-                            NavigationLink(destination: PlaylistDetailView(playlist: playlist, editable: true)) {
-                                HStack {
-                                    Image(systemName: "music.note.list")
-                                        .font(.system(size: 24))
-                                        .foregroundColor(.primary)
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(playlist.title)
-                                            .modifier(fontMod(size: 20))
-                                        Text("\(playlist.games.count) games")
-                                            .font(.custom("Jersey25-Regular", size: 14))
-                                            .foregroundColor(.gray)
-                                    }
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .foregroundColor(.gray)
-                                }
-                                .padding()
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.gray.opacity(0.2))
-                                .cornerRadius(12)
-                            }
-                            .buttonStyle(.plain)
+                            PlaylistRowView(playlist: playlist, editable: true)
                         }
                     }
                     .padding()

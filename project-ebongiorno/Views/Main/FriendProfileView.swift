@@ -15,8 +15,6 @@ struct FriendProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject var friend: User
 
-    private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
-
     var body: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
@@ -43,14 +41,14 @@ struct FriendProfileView: View {
 
                     // Stats
                     HStack(spacing: 16) {
-                        statCard(value: friend.playlistsCreated, label: "Playlists")
-                        statCard(value: friend.gamesPlayed, label: "Games")
-                        statCard(value: friend.friends.count, label: "Friends")
+                        StatCardView(value: friend.playlistsCreated, label: "Playlists")
+                        StatCardView(value: friend.gamesPlayed, label: "Games")
+                        StatCardView(value: friend.friends.count, label: "Friends")
                     }
 
                     // Favorite game
                     if let favorite = favoriteGame(friend) {
-                        favoriteGameCard(favorite)
+                        FavoriteGameCardView(game: favorite)
                     }
 
                     // Their playlists
@@ -68,25 +66,7 @@ struct FriendProfileView: View {
                                 .padding()
                         } else {
                             ForEach(friend.playlists) { playlist in
-                                NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
-                                    HStack {
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text(playlist.title)
-                                                .modifier(fontMod(size: 20))
-                                            Text("\(playlist.games.count) games")
-                                                .font(.custom("Jersey25-Regular", size: 14))
-                                                .foregroundColor(.gray)
-                                        }
-                                        Spacer()
-                                        Image(systemName: "chevron.right")
-                                            .foregroundColor(.gray)
-                                    }
-                                    .padding()
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .background(Color.gray.opacity(0.2))
-                                    .cornerRadius(12)
-                                }
-                                .buttonStyle(.plain)
+                                PlaylistRowView(playlist: playlist, editable: false)
                             }
                         }
                     }
@@ -114,62 +94,11 @@ struct FriendProfileView: View {
         .toolbarBackground(.visible, for: .navigationBar)
     }
 
-    // MARK: - Reusable pieces (mirror ProfileView's, which are private to it)
-
-    private func statCard(value: Int, label: String) -> some View {
-        VStack(spacing: 4) {
-            Text("\(value)")
-                .font(.custom("Jersey25-Regular", size: 30))
-                .foregroundColor(.white)   // on navy accent
-            Text(label)
-                .font(.custom("Jersey25-Regular", size: 16))
-                .foregroundColor(.gray)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 16)
-        .background(navy)
-        .cornerRadius(12)
-    }
-
     // Highest-rated game in the library (tie-break by hours played).
     private func favoriteGame(_ user: User) -> Game? {
         user.library.max { a, b in
             a.rating != b.rating ? a.rating < b.rating : a.hours < b.hours
         }
-    }
-
-    private func favoriteGameCard(_ game: Game) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Favorite Game")
-                .font(.custom("Jersey25-Regular", size: 16))
-                .foregroundColor(.gray)
-
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(game.title)
-                        .font(.custom("Jersey25-Regular", size: 22))
-                        .foregroundColor(.white)   // on navy accent
-                    Text("by \(game.dev)")
-                        .font(.custom("Jersey25-Regular", size: 14))
-                        .foregroundColor(.gray)
-                    Text(game.genre.rawValue)
-                        .font(.custom("Jersey25-Regular", size: 14))
-                        .foregroundColor(.gray)
-                }
-                Spacer()
-                HStack(spacing: 2) {
-                    ForEach(0..<game.rating, id: \.self) { _ in
-                        Image(systemName: "star.fill")
-                            .foregroundColor(.yellow)
-                            .font(.caption)
-                    }
-                }
-            }
-        }
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(navy)
-        .cornerRadius(12)
     }
 }
 

@@ -25,41 +25,7 @@ struct GameListView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         ForEach(games) { game in
-                            HStack(spacing: 12) {
-                                NavigationLink(destination: GameDetailView(game: game)) {
-                                    HStack(spacing: 12) {
-                                        GameArtView(game: game)
-                                            .frame(width: 60, height: 60)
-                                            .clipShape(RoundedRectangle(cornerRadius: 8))
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text(game.title)
-                                                .modifier(fontMod(size: 20))
-                                            Text("by \(game.dev)")
-                                                .font(.custom("Jersey25-Regular", size: 14))
-                                                .foregroundColor(.gray)
-                                            Text(game.genre.rawValue)
-                                                .font(.custom("Jersey25-Regular", size: 14))
-                                                .foregroundColor(.gray)
-                                            HStack(spacing: 2) {
-                                                ForEach(0..<max(game.rating, 0), id: \.self) { _ in
-                                                    Image(systemName: "star.fill")
-                                                        .foregroundColor(.yellow)
-                                                        .font(.caption)
-                                                }
-                                            }
-                                        }
-                                        Spacer()
-                                    }
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-
-                                AddToPlaylistButton(game: game)
-                            }
-                            .padding()
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.gray.opacity(0.2))
-                            .cornerRadius(12)
+                            GameRowView(game: game)
                         }
                     }
                     .padding()

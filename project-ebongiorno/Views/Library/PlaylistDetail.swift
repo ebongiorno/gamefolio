@@ -76,7 +76,7 @@ struct PlaylistDetailView: View {
     private var editableList: some View {
         List {
             ForEach(playlist.games) { game in
-                PlaylistGameRow(game: game)
+                GameRowView(game: game, showAdd: false, navigates: true)
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
@@ -105,7 +105,7 @@ struct PlaylistDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(playlist.games) { game in
-                    PlaylistGameRow(game: game)
+                    GameRowView(game: game, showAdd: false, navigates: true)
                 }
             }
         }
@@ -119,36 +119,6 @@ struct PlaylistDetailView: View {
     private func deleteAt(_ offsets: IndexSet) {
         playlist.games.remove(atOffsets: offsets)
         store.persist()
-    }
-}
-
-// Observes the game so inline edits (rating/hours/genre/title) refresh the row.
-private struct PlaylistGameRow: View {
-    @ObservedObject var game: Game
-
-    var body: some View {
-        VStack(alignment: .leading) {
-            Text(game.title)
-                .foregroundColor(.primary)
-            Text("by \(game.dev)")
-                .font(.caption)
-                .foregroundColor(.gray)
-            Text(game.genre.rawValue)
-                .font(.caption)
-                .foregroundColor(.gray)
-            HStack(spacing: 2) {
-                ForEach(0..<game.rating, id: \.self) { _ in
-                    Image(systemName: "star.fill")
-                        .foregroundColor(.yellow)
-                        .font(.caption)
-                }
-            }
-        }
-        .font(.custom("Jersey25-Regular", size: 18))
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.gray.opacity(0.2))
-        .cornerRadius(10)
     }
 }
 
