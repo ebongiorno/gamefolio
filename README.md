@@ -66,31 +66,56 @@ Build a platform where users can save the games they have played, organize them 
 6. Friends. Connect with friends to send and receive recommendations.
 
 # Code Contributions
-TODO: Describe each group member’s implementation work.
 
-## Member Name 1
+## Brian Hlonggul
+
 ### Structs / Classes
-TODO: Add one or more structs/classes here.
-TODO: For each struct/class, explain what it does.
+- **Genre.swift** — An enum of nine game-genre categories (Action, Adventure, RPG, Platformer, Puzzle, Strategy, Simulation, Indie, Other). Conforms to `String`, `CaseIterable`, `Identifiable`, and `Codable`, so it drives SwiftUI pickers / `ForEach` loops and encodes cleanly for persistence.
+- **GamefolioStore.swift** — The app's shared `ObservableObject` view-model. Holds global state (the `users` array, the global game `catalog`, `currentUser`, and a throwaway `guest`) and implements guest browsing, `login()`, `register()` (carries the guest's local work into a new account), `logout()`, session restore across launches, mutual friend add/remove, deep-link routing, and JSON persistence via `persist()`.
+- **Theme.swift** — A central enum of adaptive colors (`background`, `card`, `accent`, `onAccent`) that lets the whole app switch between Light and Dark mode while keeping the navy brand accent fixed.
 
 ### Views
-TODO: Add one or more views here.
-TODO: For each view, explain what it does.
+- **RootView / MainTabView** — App entry; injects the store, builds the four-tab layout (Home, Search, Library, Profile), applies the persisted Light/Dark setting, resets each tab to its root when switched, and handles incoming `gamefolio://` deep links.
+- **HomeView** — An App Store–style dashboard of horizontal shelves (Your Playlists, Recently Added, Recommended, Top Rated, Browse by Genre) mixing personal and discovery content; guests see discovery only.
+- **SearchView** — Real-time, case-insensitive search across both games and the user's playlists, with a genre filter bar.
+- **ProfileView / FriendProfileView / EditProfileView / FindFriendsView** — The user profile (avatar, bio, stat cards, favorite game, playlists/friends, share, settings), a read-only friend profile, profile editing with a photo picker, and the add-friends browser.
+- **GameDetailView / GameListView / PlaylistListView** — The full game page (hero artwork + add-to-playlist) and the "See All" list destinations.
+- **Settings suite** — SettingsView, AccountSettingsView, NotificationsSettingsView, PreferencesView (Dark/Light toggle), AboutView, ChangeUsernameView, ChangePasswordView.
+- **EditPlaylistView / EditGameView** — Rename a playlist; edit a game's details and photo.
+- **Reusable components** — AvatarView, GameArtView, AddToPlaylistButton/Sheet, PlaylistRowView, GameRowView, PlaylistShareLink, StatCardView, FavoriteGameCardView, shared across the app for visual and behavioral consistency.
 
 ### How It Connects
-TODO: Describe how this member’s structs, classes, or views use one or more other group members’ structs, classes, or views.
+Every view reads the shared **GamefolioStore** through `@EnvironmentObject`. Brian's views render Emily's **Game**, **User**, and **Playlist** models (e.g. `game.genre.rawValue`, `user.library`, `playlist.games`) and save/load them through Emily's **JSONDataManager** and snapshot structs. The store also powers Emily's Login/SignUp screens and Emma's Library/Create screens.
 
-## Member Name 2
+## Emily Bongiorno
+
 ### Structs / Classes
-TODO: Add one or more structs/classes here.
-TODO: For each struct/class, explain what it does.
+- **Game.swift** — An `ObservableObject` model of a game (title, developer, hours, rating, genre, optional asset name and user photo). `@Published` fields make edits update the UI live.
+- **User.swift** — An `ObservableObject` account model (name, username, password, bio, avatar, library, playlists, friends) with library/playlist/friend management and password verification.
+- **Playlist.swift** — An `ObservableObject` model for a named, described collection of games.
+- **Modifiers.swift (`fontMod`)** — A reusable `ViewModifier` applying the app's Jersey25 font and adaptive text color.
+- **PersistenceModels.swift** — `Codable` snapshot structs (GameSnapshot, PlaylistSnapshot, GuestSnapshot, UserSnapshot) that mirror the reference-type models so they can be encoded to / decoded from JSON.
+- **JSONDataManager.swift** — A singleton that reads and writes any `Codable` value to a JSON file in the app's Documents directory.
 
 ### Views
-TODO: Add one or more views here.
-TODO: For each view, explain what it does.
+- **LoginView** — The branded login screen (logo + fields) that authenticates against the store with `store.login()` and dismisses on success.
+- **SignUpView** — Account creation that validates input and calls `store.register()`, carrying the guest's local data into the new account.
 
 ### How It Connects
-TODO: Describe how this member’s structs, classes, or views use one or more other group members’ structs, classes, or views.
+LoginView and SignUpView drive Brian's **GamefolioStore** (`login`, `register`, `isLoggedIn`). Emily's **Game / User / Playlist** models are the shared data that every member's views render, and her **JSONDataManager** + snapshots are exactly what Brian's store uses to persist the whole app's state.
+
+## Emma Lopez
+
+### Structs / Classes
+- **PlaylistDraft.swift** — An `ObservableObject` that holds the in-progress state for creating a playlist (title, description, the list of games being added, and the current game-entry fields) and the logic to assemble it: `addGame()` validates and appends a new `Game`, `removeGame(_:)` deletes one, `canAddGame` / `canCreate` gate the buttons, and `buildPlaylist()` produces the final `Playlist`. This keeps the creation logic in a dedicated type so `CreatePlaylistView` is just the form.
+
+### Views
+- **LibraryView** — Lists the user's playlists with a create (+) button and swipe-to-Delete / Edit, and opens each playlist via navigation. Shows fallback text when empty.
+- **PlaylistDetail (`PlaylistDetailView`)** — Shows a playlist's title, description, game count, and its games; editable (Edit button, swipe to remove or edit a game) for the owner and read-only for others.
+- **CreateView (`CreatePlaylistView`)** — A full creation form: playlist name and description, per-game title/developer/genre/rating, an optional photo, and a live "Games Added" preview; builds and appends a new `Playlist`.
+
+### How It Connects
+Emma's **PlaylistDraft** constructs Emily's **Game** and **Playlist** models, and her **CreatePlaylistView** appends the result onto Emily's **User** (`user.addPlaylist`). Her views display those models and reuse Brian's shared components — **PlaylistRowView**, **GameRowView**, **GameArtView**, **EditPlaylistView**, **EditGameView** — with the **GamefolioStore** handling persistence.
 
 # Prototypes*
 Playlist creation:
