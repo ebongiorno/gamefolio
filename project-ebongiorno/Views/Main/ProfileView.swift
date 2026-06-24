@@ -13,6 +13,7 @@ struct ProfileView: View {
     @EnvironmentObject var store: GamefolioStore
     @State private var showingLogin = false
     @State private var showingEditProfile = false
+    @State private var showingSettings = false
     @State private var section: ProfileSection = .playlists
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
@@ -51,7 +52,7 @@ struct ProfileView: View {
                 HStack {
                     Spacer()
                     Button {
-                        // settings (coming soon)
+                        showingSettings = true
                     } label: {
                         Image(systemName: "gearshape.fill")
                             .font(.system(size: 22))
@@ -128,27 +129,18 @@ struct ProfileView: View {
                 case .playlists: playlistList(user)
                 case .friends:   friendList(user)
                 }
-
-                // Log out
-                Button {
-                    store.logout()
-                } label: {
-                    Text("Log Out")
-                        .modifier(fontMod(size: 22))
-                        .padding(.horizontal, 25)
-                        .padding(.vertical, 10)
-                        .background(Capsule().fill(navy))
                 }
-                .foregroundColor(.white)
-                .padding(.top, 8)
                 .padding(.bottom, 40)
-                }
                 .padding()
             }
             .background(Color.black)
         }
         .sheet(isPresented: $showingEditProfile) {
             EditProfileView(user: user)
+                .environmentObject(store)
+        }
+        .sheet(isPresented: $showingSettings) {
+            SettingsView()
                 .environmentObject(store)
         }
     }
