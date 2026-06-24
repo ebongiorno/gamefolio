@@ -12,9 +12,10 @@ struct LibraryView: View {
     @ObservedObject var user: User
     @State var showingCreate = false
     @State private var editingPlaylist: Playlist?
+    @State private var path: [UUID] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ZStack {
                 Theme.background.ignoresSafeArea()
 
@@ -83,6 +84,17 @@ struct LibraryView: View {
                 EditPlaylistView(playlist: playlist)
                     .environmentObject(store)
             }
+            .navigationDestination(for: UUID.self) { id in
+                if let playlist = user.playlists.first(where: { $0.id == id }) {
+                    PlaylistDetailView(playlist: playlist, editable: true)
+                }
+            }
+        }
+        .onChange(of: store.deepLinkPlaylistID) { id in
+            // Opened via a gamefolio://playlist/<id> link — push it.
+            guard let id, user.playlists.contains(where: { $0.id == id }) else { return }
+            path = [id]
+            store.deepLinkPlaylistID = nil
         }
     }
 

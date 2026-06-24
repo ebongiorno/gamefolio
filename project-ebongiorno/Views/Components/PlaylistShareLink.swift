@@ -18,9 +18,20 @@ struct PlaylistShareLink: View {
             Image(systemName: "square.and.arrow.up")
                 .foregroundColor(.primary)
         }
+        // Without this, inside a List the share button captures the whole row's
+        // tap (so tapping the row opened Share instead of the playlist).
+        .buttonStyle(.borderless)
+    }
+
+    static func url(for playlist: Playlist) -> URL? {
+        URL(string: "gamefolio://playlist/\(playlist.id.uuidString)")
     }
 
     static func shareText(for playlist: Playlist) -> String {
-        "Check out the \u{201C}\(playlist.title)\u{201D} playlist on GameFolio — \(playlist.games.count) games!"
+        var text = "Check out the \u{201C}\(playlist.title)\u{201D} playlist on GameFolio — \(playlist.games.count) games!"
+        if let url = url(for: playlist) {
+            text += "\n\(url.absoluteString)"
+        }
+        return text
     }
 }

@@ -17,6 +17,9 @@ class GamefolioStore: ObservableObject {
     @Published var catalog: [Game]
     @Published var currentUser: User?
 
+    // A playlist the app should open, set from a gamefolio://playlist/<id> link.
+    @Published var deepLinkPlaylistID: UUID?
+
     // A throwaway browsing account used before anyone logs in. The app opens
     // straight into the tabs as this guest; logging in swaps it for a real user.
     let guest: User
@@ -139,6 +142,11 @@ class GamefolioStore: ObservableObject {
     func logout() {
         currentUser = guest
         saveSession()   // clears the saved session (guest isn't a real account)
+    }
+
+    // Deep links only open your own playlists (data is local to this device).
+    func myPlaylist(_ id: UUID) -> Playlist? {
+        currentUser?.playlists.first { $0.id == id }
     }
 
     // MARK: - Session (remember the logged-in account across launches)

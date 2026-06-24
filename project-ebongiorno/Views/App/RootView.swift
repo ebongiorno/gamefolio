@@ -31,6 +31,12 @@ struct RootView: View {
                     store.persist()
                 }
             }
+            .onOpenURL { url in
+                // gamefolio://playlist/<uuid> — open that playlist in the app.
+                guard url.scheme == "gamefolio", url.host == "playlist",
+                      let id = UUID(uuidString: url.lastPathComponent) else { return }
+                store.deepLinkPlaylistID = id
+            }
     }
 }
 
