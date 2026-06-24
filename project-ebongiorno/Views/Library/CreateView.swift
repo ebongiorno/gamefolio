@@ -18,6 +18,7 @@ struct CreatePlaylistView: View {
     @State var gameDevInput: String = ""
     @State var gamesAdded: [Game] = []
     @State var gameRatingInput: Int = 0
+    @State var gameGenreInput: Genre = .other
     
     var body: some View {
         ZStack {
@@ -69,28 +70,42 @@ struct CreatePlaylistView: View {
                         .cornerRadius(8)
                         .foregroundColor(.white)
                 }
-                
+
+                // game genre
+                HStack {
+                    Text("Genre: ")
+                    Picker("Genre", selection: $gameGenreInput) {
+                        ForEach(Genre.allCases) { genre in
+                            Text(genre.rawValue).tag(genre)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .tint(.white)
+                    Spacer()
+                }.font(.custom("Jersey25-Regular", size: 18))
+
                 HStack {
                     Picker("Rating", selection: $gameRatingInput) {
                         ForEach(0..<6) { number in
                             HStack {
                                 Text("\(number)")
                                 Image(systemName: "star.fill")
-                                    .foregroundColor(.yellow)
+                                    .tint(.yellow)
                             }.tag(number)
                         }
-                    }
+                    }.tint(.white)
                     .pickerStyle(.menu)
                     .frame(width: 250)
                     .foregroundColor(.white)
                     
                     Button("+") {
                         if !gameTitleInput.isEmpty && !gameDevInput.isEmpty {
-                            let newGame = Game(gameTitleInput, by: gameDevInput, rating: gameRatingInput)
+                            let newGame = Game(gameTitleInput, by: gameDevInput, rating: gameRatingInput, genre: gameGenreInput)
                             gamesAdded.append(newGame)
                             gameTitleInput = ""
                             gameDevInput = ""
                             gameRatingInput = 0
+                            gameGenreInput = .other
                         }
                     }.padding(.horizontal)
                 }
@@ -104,6 +119,9 @@ struct CreatePlaylistView: View {
                         Text(game.title)
                             .font(.custom("Jersey25-Regular", size: 18))
                         Text("by \(game.dev)")
+                            .font(.caption)
+                            .foregroundStyle(Color(red: 0.83, green: 0.83, blue: 0.83))
+                        Text(game.genre.rawValue)
                             .font(.caption)
                             .foregroundStyle(Color(red: 0.83, green: 0.83, blue: 0.83))
                         HStack(spacing: 2) {

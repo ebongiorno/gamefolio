@@ -15,12 +15,14 @@ class Game: ObservableObject, Identifiable {
     var dev: String //developer and/or publisher
     @Published var hours: Double
     @Published var rating: Int
-    
-    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0) {
+    var genre: Genre
+
+    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0, genre: Genre = .other) {
         self.id = id
         self.title = title
         self.dev = dev
         self.hours = hours
         self.rating = rating
+        self.genre = genre
     }
 }
