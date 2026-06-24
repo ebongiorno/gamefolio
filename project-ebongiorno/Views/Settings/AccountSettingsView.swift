@@ -35,6 +35,20 @@ struct AccountSettingsView: View {
                 if store.isLoggedIn {
                     Section {
                         NavigationLink {
+                            ChangeUsernameView(user: user)
+                        } label: {
+                            HStack {
+                                Text("Username")
+                                    .font(.custom("Jersey25-Regular", size: 18))
+                                    .foregroundColor(.white)
+                                Spacer()
+                                Text("@\(user.username)")
+                                    .font(.custom("Jersey25-Regular", size: 16))
+                                    .foregroundColor(.gray)
+                            }
+                        }
+
+                        NavigationLink {
                             EditProfileView(user: user)
                         } label: {
                             Text("Edit Profile")

@@ -13,7 +13,6 @@ import SwiftUI
 struct NotificationsSettingsView: View {
     @AppStorage("notificationsEnabled") private var notificationsEnabled = true
     @AppStorage("notifyFriendRequests") private var notifyFriendRequests = true
-    @AppStorage("notifyNewPlaylists") private var notifyNewPlaylists = true
 
     var body: some View {
         List {
@@ -27,7 +26,6 @@ struct NotificationsSettingsView: View {
 
             Section("Notify me about") {
                 Toggle("Friend Requests", isOn: $notifyFriendRequests)
-                Toggle("New Playlists", isOn: $notifyNewPlaylists)
             }
             .listRowBackground(Color.gray.opacity(0.2))
             .disabled(!notificationsEnabled)
