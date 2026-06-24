@@ -13,21 +13,23 @@ import SwiftUI
 struct PreferencesView: View {
     @AppStorage("preferredAppearance") private var preferredAppearance = "dark"
 
-    private let options = ["system", "light", "dark"]
+    // The toggle's position mirrors the active theme: on = Dark, off = Light.
+    private var isDarkMode: Binding<Bool> {
+        Binding(
+            get: { preferredAppearance != "light" },
+            set: { preferredAppearance = $0 ? "dark" : "light" }
+        )
+    }
 
     var body: some View {
         List {
             Section {
-                Picker("Appearance", selection: $preferredAppearance) {
-                    Text("System").tag("system")
-                    Text("Light").tag("light")
-                    Text("Dark").tag("dark")
-                }
-                .pickerStyle(.inline)
+                Toggle("Dark Mode", isOn: isDarkMode)
+                    .tint(Theme.accent)
             } header: {
                 Text("Appearance")
             } footer: {
-                Text("Choose how GameFolio looks. System follows your device setting.")
+                Text("Switch between Dark and Light themes.")
                     .foregroundColor(.gray)
             }
             .listRowBackground(Color.gray.opacity(0.2))
