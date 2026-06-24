@@ -51,7 +51,8 @@ class GamefolioStore: ObservableObject {
         loadGuestData(into: guest)
     }
 
-    // Starter data on first launch (before anything is persisted).
+    // Starter data on first launch (before anything is persisted). All three are
+    // real accounts (password "123") so Friends persists and has content to view.
     private static func seededUsers(_ sample: [Game]) -> [User] {
         let test = User(name: "Test", username: "test", password: "123")
         test.bio = "Cozy-game enjoyer & FPS goblin. Always taking recs."
@@ -65,9 +66,26 @@ class GamefolioStore: ObservableObject {
         test.addPlaylist(Playlist(title: "Quick Picks",
                                    description: "One and done",
                                    games: [sample[5]]))
-        test.addFriend(User(name: "Emily Bongiorno", username: "emilyplays", password: ""))
-        test.addFriend(User(name: "Emma Lopez", username: "emmagames", password: ""))
-        return [test]
+
+        let emily = User(name: "Emily Bongiorno", username: "emilyplays", password: "123")
+        emily.bio = "RPG lifer. Currently lost in Elden Ring."
+        emily.library = [sample[4], sample[2], sample[0]]
+        emily.addPlaylist(Playlist(title: "Soulsborne",
+                                    description: "Prepare to die",
+                                    games: [sample[4], sample[2]]))
+
+        let emma = User(name: "Emma Lopez", username: "emmagames", password: "123")
+        emma.bio = "Indie + cozy. Stardew forever."
+        emma.library = [sample[1], sample[3], sample[5]]
+        emma.addPlaylist(Playlist(title: "Chill Zone",
+                                   description: "Wind-down games",
+                                   games: [sample[1], sample[3]]))
+
+        // test <-> emily start as mutual friends; emma is left addable.
+        test.addFriend(emily)
+        emily.addFriend(test)
+
+        return [test, emily, emma]
     }
 
     // Rebuild accounts from snapshots, re-linking friends by id.
@@ -111,6 +129,37 @@ class GamefolioStore: ObservableObject {
     }
 
     func logout() { currentUser = guest }
+
+    // MARK: - Friends (local, mutual)
+    // Friends are other real accounts in `users`. Adding is instant and mutual:
+    // each account ends up in the other's friends list. Persisted via persist()
+    // (UserSnapshot re-links friends by UUID on reload).
+
+    // Accounts that can be added — everyone except the current user.
+    var friendCandidates: [User] {
+        guard let me = currentUser else { return [] }
+        return users.filter { $0.id != me.id }
+    }
+
+    func isFriend(_ other: User) -> Bool {
+        currentUser?.friends.contains(where: { $0.id == other.id }) ?? false
+    }
+
+    func addFriend(_ other: User) {
+        guard let me = currentUser, me.id != other.id else { return }
+        me.addFriend(other)
+        other.addFriend(me)
+        currentUser = me   // republish so observing views refresh
+        persist()
+    }
+
+    func removeFriend(_ other: User) {
+        guard let me = currentUser else { return }
+        me.removeFriend(other)
+        other.removeFriend(me)
+        currentUser = me
+        persist()
+    }
 
     // MARK: - Persistence (JSON files via JSONDataManager)
     // The guest is a local profile saved to guest.json; registered accounts are

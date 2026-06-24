@@ -14,6 +14,7 @@ struct ProfileView: View {
     @State private var showingLogin = false
     @State private var showingEditProfile = false
     @State private var showingSettings = false
+    @State private var showingFindFriends = false
     @State private var section: ProfileSection = .playlists
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
@@ -156,6 +157,10 @@ struct ProfileView: View {
             SettingsView()
                 .environmentObject(store)
         }
+        .sheet(isPresented: $showingFindFriends) {
+            FindFriendsView()
+                .environmentObject(store)
+        }
     }
 
     // MARK: - Sections
@@ -201,25 +206,45 @@ struct ProfileView: View {
 
     private func friendList(_ user: User) -> some View {
         VStack(spacing: 12) {
+            // Add Friends
+            Button {
+                showingFindFriends = true
+            } label: {
+                HStack {
+                    Image(systemName: "person.badge.plus")
+                    Text("Add Friends")
+                }
+                .modifier(fontMod(size: 18))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(Capsule().fill(navy))
+                .foregroundColor(.white)
+            }
+
             if user.friends.isEmpty {
                 emptyText("No friends yet.")
             } else {
                 ForEach(user.friends) { friend in
-                    HStack(spacing: 12) {
-                        AvatarView(data: friend.avatarData, size: 36)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(friend.name)
-                                .modifier(fontMod(size: 20))
-                            Text("@\(friend.username)")
-                                .font(.custom("Jersey25-Regular", size: 14))
+                    NavigationLink(destination: FriendProfileView(friend: friend)) {
+                        HStack(spacing: 12) {
+                            AvatarView(data: friend.avatarData, size: 36)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(friend.name)
+                                    .modifier(fontMod(size: 20))
+                                Text("@\(friend.username)")
+                                    .font(.custom("Jersey25-Regular", size: 14))
+                                    .foregroundColor(.gray)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
                                 .foregroundColor(.gray)
                         }
-                        Spacer()
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(12)
                     }
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(12)
+                    .buttonStyle(.plain)
                 }
             }
         }
