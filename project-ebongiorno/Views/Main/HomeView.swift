@@ -21,10 +21,18 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Text(headerText)
-                        .modifier(fontMod(size: 35))
-                        .padding(.horizontal)
-                        .padding(.top)
+                    HStack(spacing: 12) {
+                        Image("logo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 40, height: 40)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                        Text(headerText)
+                            .modifier(fontMod(size: 35))
+                        Spacer()
+                    }
+                    .padding(.horizontal)
+                    .padding(.top)
 
                     // Personal shelves (hidden when empty)
                     if let user = store.currentUser {
