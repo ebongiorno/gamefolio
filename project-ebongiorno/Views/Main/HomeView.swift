@@ -13,7 +13,6 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject var store: GamefolioStore
-    @State private var showingLogin = false
     @State private var selectedGenre: Genre = .action
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
@@ -31,11 +30,15 @@ struct HomeView: View {
                     if store.isLoggedIn, let user = store.currentUser {
                         if !user.playlists.isEmpty {
                             shelf("Your Playlists") {
+                                PlaylistListView(title: "Your Playlists", playlists: user.playlists)
+                            } content: {
                                 ForEach(user.playlists) { playlistCard($0) }
                             }
                         }
                         if !user.library.isEmpty {
                             shelf("Recently Added") {
+                                GameListView(title: "Recently Added", games: Array(user.library.reversed()))
+                            } content: {
                                 ForEach(Array(user.library.reversed())) { gameCard($0) }
                             }
                         }
@@ -44,24 +47,37 @@ struct HomeView: View {
                     // Discovery shelves (everyone)
                     if !recommended.isEmpty {
                         shelf("Recommended for You") {
+                            GameListView(title: "Recommended for You", games: recommended)
+                        } content: {
                             ForEach(recommended) { gameCard($0) }
                         }
                     }
 
                     shelf("Top Rated") {
+                        GameListView(title: "Top Rated", games: topRated)
+                    } content: {
                         ForEach(topRated) { gameCard($0) }
                     }
 
                     // Browse by Genre
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Browse by Genre")
-                            .font(.custom("Jersey25-Regular", size: 22))
-                            .foregroundColor(.gray)
-                            .padding(.horizontal)
+                        let genreGames = store.catalog.filter { $0.genre == selectedGenre }
+
+                        HStack {
+                            Text("Browse by Genre")
+                                .font(.custom("Jersey25-Regular", size: 22))
+                                .foregroundColor(.gray)
+                            Spacer()
+                            NavigationLink(destination: GameListView(title: selectedGenre.rawValue, games: genreGames)) {
+                                Text("See All")
+                                    .font(.custom("Jersey25-Regular", size: 16))
+                                    .foregroundColor(.white)
+                            }
+                        }
+                        .padding(.horizontal)
 
                         genreChips
 
-                        let genreGames = store.catalog.filter { $0.genre == selectedGenre }
                         if genreGames.isEmpty {
                             Text("No \(selectedGenre.rawValue) games yet.")
                                 .font(.custom("Jersey25-Regular", size: 14))
@@ -83,21 +99,28 @@ struct HomeView: View {
             .background(Color.black.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
         }
-        .sheet(isPresented: $showingLogin) {
-            LoginView()
-                .environmentObject(store)
-        }
     }
 
     // MARK: - Shelf + cards
 
-    private func shelf<Content: View>(_ title: String,
-                                      @ViewBuilder content: () -> Content) -> some View {
+    private func shelf<Content: View, Destination: View>(
+        _ title: String,
+        @ViewBuilder destination: () -> Destination,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title)
-                .font(.custom("Jersey25-Regular", size: 22))
-                .foregroundColor(.gray)
-                .padding(.horizontal)
+            HStack {
+                Text(title)
+                    .font(.custom("Jersey25-Regular", size: 22))
+                    .foregroundColor(.gray)
+                Spacer()
+                NavigationLink(destination: destination()) {
+                    Text("See All")
+                        .font(.custom("Jersey25-Regular", size: 16))
+                        .foregroundColor(.white)
+                }
+            }
+            .padding(.horizontal)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
@@ -137,7 +160,7 @@ struct HomeView: View {
                     .font(.custom("Jersey25-Regular", size: 12))
                     .foregroundColor(.gray)
                 Spacer()
-                addControl(game)
+                AddToLibraryButton(game: game)
             }
             Spacer(minLength: 0)
             Text(game.title)
@@ -153,22 +176,6 @@ struct HomeView: View {
         .frame(width: 160, height: 140, alignment: .leading)
         .background(Color.gray.opacity(0.2))
         .cornerRadius(12)
-    }
-
-    @ViewBuilder
-    private func addControl(_ game: Game) -> some View {
-        if store.isLoggedIn && isOwned(game) {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundColor(.green)
-        } else {
-            Button {
-                add(game)
-            } label: {
-                Image(systemName: "plus.circle.fill")
-                    .foregroundColor(.white)
-            }
-            .buttonStyle(.plain)
-        }
     }
 
     private func stars(_ rating: Int) -> some View {
@@ -225,21 +232,6 @@ struct HomeView: View {
         let genres = Set(owned.map { $0.genre })
         let matches = store.catalog.filter { genres.contains($0.genre) && !ownedIDs.contains($0.id) }
         return matches.isEmpty ? topRated.filter { !ownedIDs.contains($0.id) } : matches
-    }
-
-    private func isOwned(_ game: Game) -> Bool {
-        store.currentUser?.library.contains { $0.id == game.id } ?? false
-    }
-
-    private func add(_ game: Game) {
-        guard store.isLoggedIn, let user = store.currentUser else {
-            showingLogin = true
-            return
-        }
-        user.addToLibrary(game)
-        // HomeView observes the store, not the User, so nudge the store's
-        // publisher to refresh the shelves (+ flips to a checkmark).
-        store.currentUser = user
     }
 }
 
