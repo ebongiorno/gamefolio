@@ -25,7 +25,7 @@ struct PlaylistListView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         ForEach(playlists) { playlist in
-                            NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
+                            NavigationLink(destination: PlaylistDetailView(playlist: playlist, editable: true)) {
                                 HStack {
                                     Image(systemName: "music.note.list")
                                         .font(.system(size: 24))

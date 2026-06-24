@@ -11,11 +11,11 @@ import Combine
 
 class Game: ObservableObject, Identifiable {
     let id: UUID
-    var title: String
-    var dev: String //developer and/or publisher
+    @Published var title: String
+    @Published var dev: String //developer and/or publisher
     @Published var hours: Double
     @Published var rating: Int
-    var genre: Genre
+    @Published var genre: Genre
     var imageName: String?  // asset-catalog name; nil → placeholder art
 
     init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0, genre: Genre = .other, imageName: String? = nil) {

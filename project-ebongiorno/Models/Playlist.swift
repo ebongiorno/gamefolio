@@ -8,12 +8,12 @@ import Foundation
 import SwiftUI
 import Combine
 
-class Playlist: Identifiable {
+class Playlist: ObservableObject, Identifiable {
     let id: UUID
-    var title: String
-    var description: String
-    var games: [Game]
-    
+    @Published var title: String
+    @Published var description: String
+    @Published var games: [Game]
+
     init(id: UUID = UUID(), title: String, description: String = "", games: [Game] = []) {
         self.id = id
         self.title = title

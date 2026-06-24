@@ -173,7 +173,7 @@ struct ProfileView: View {
             } else {
                 ForEach(user.playlists) { playlist in
                     HStack(spacing: 12) {
-                        NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
+                        NavigationLink(destination: PlaylistDetailView(playlist: playlist, editable: true)) {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(playlist.title)
