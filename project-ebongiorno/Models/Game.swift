@@ -17,8 +17,9 @@ class Game: ObservableObject, Identifiable {
     @Published var rating: Int
     @Published var genre: Genre
     var imageName: String?  // asset-catalog name; nil → placeholder art
+    @Published var imageData: Data?  // user-provided photo; takes priority over imageName
 
-    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0, genre: Genre = .other, imageName: String? = nil) {
+    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0, genre: Genre = .other, imageName: String? = nil, imageData: Data? = nil) {
         self.id = id
         self.title = title
         self.dev = dev
@@ -26,5 +27,6 @@ class Game: ObservableObject, Identifiable {
         self.rating = rating
         self.genre = genre
         self.imageName = imageName
+        self.imageData = imageData
     }
 }

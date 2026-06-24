@@ -19,14 +19,16 @@ struct GameSnapshot: Codable {
     var rating: Int
     var genre: Genre
     var imageName: String?
+    var imageData: Data?
 
     init(_ g: Game) {
         id = g.id; title = g.title; dev = g.dev
-        hours = g.hours; rating = g.rating; genre = g.genre; imageName = g.imageName
+        hours = g.hours; rating = g.rating; genre = g.genre
+        imageName = g.imageName; imageData = g.imageData
     }
 
     var game: Game {
-        Game(id: id, title, by: dev, hours: hours, rating: rating, genre: genre, imageName: imageName)
+        Game(id: id, title, by: dev, hours: hours, rating: rating, genre: genre, imageName: imageName, imageData: imageData)
     }
 }
 

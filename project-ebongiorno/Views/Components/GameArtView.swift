@@ -16,7 +16,11 @@ struct GameArtView: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                if let name = game.imageName, let ui = UIImage(named: name) {
+                if let data = game.imageData, let ui = UIImage(data: data) {
+                    Image(uiImage: ui)
+                        .resizable()
+                        .scaledToFill()
+                } else if let name = game.imageName, let ui = UIImage(named: name) {
                     Image(uiImage: ui)
                         .resizable()
                         .scaledToFill()

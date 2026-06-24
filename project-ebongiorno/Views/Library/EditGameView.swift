@@ -9,6 +9,7 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 struct EditGameView: View {
     @EnvironmentObject var store: GamefolioStore
@@ -20,6 +21,8 @@ struct EditGameView: View {
     @State private var genre: Genre
     @State private var rating: Int
     @State private var hours: String
+    @State private var imageData: Data?
+    @State private var photoItem: PhotosPickerItem?
 
     private let navy = Theme.accent
 
@@ -30,6 +33,7 @@ struct EditGameView: View {
         _genre = State(initialValue: game.genre)
         _rating = State(initialValue: game.rating)
         _hours = State(initialValue: String(format: "%.0f", game.hours))
+        _imageData = State(initialValue: game.imageData)
     }
 
     private var canSave: Bool {
@@ -43,6 +47,44 @@ struct EditGameView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        // Image
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Image")
+                                .modifier(fontMod(size: 20))
+
+                            Group {
+                                if let data = imageData, let ui = UIImage(data: data) {
+                                    Image(uiImage: ui)
+                                        .resizable()
+                                        .scaledToFill()
+                                } else {
+                                    GameArtView(game: game)
+                                }
+                            }
+                            .frame(height: 150)
+                            .frame(maxWidth: .infinity)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                            HStack(spacing: 12) {
+                                PhotosPicker(selection: $photoItem, matching: .images) {
+                                    Text(imageData == nil ? "Add Photo" : "Change Photo")
+                                        .font(.custom("Jersey25-Regular", size: 18))
+                                        .padding(.horizontal, 18)
+                                        .padding(.vertical, 8)
+                                        .background(Capsule().fill(navy))
+                                        .foregroundColor(.white)
+                                }
+                                if imageData != nil {
+                                    Button("Remove") {
+                                        imageData = nil
+                                        photoItem = nil
+                                    }
+                                    .font(.custom("Jersey25-Regular", size: 18))
+                                    .foregroundColor(.red)
+                                }
+                            }
+                        }
+
                         field(label: "Title", text: $title)
                         field(label: "Developer", text: $dev)
 
@@ -110,11 +152,18 @@ struct EditGameView: View {
                         game.genre = genre
                         game.rating = rating
                         game.hours = Double(hours) ?? game.hours
+                        game.imageData = imageData
                         store.persist()
                         dismiss()
                     }
                     .foregroundColor(.primary)
                     .disabled(!canSave)
+                }
+            }
+            .task(id: photoItem) {
+                if let item = photoItem,
+                   let data = try? await item.loadTransferable(type: Data.self) {
+                    imageData = data
                 }
             }
         }
