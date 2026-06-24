@@ -43,8 +43,9 @@ struct ProfileView: View {
     // MARK: - Logged in
 
     private func loggedInProfile(_ user: User) -> some View {
-        ScrollView {
-            VStack(spacing: 20) {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
                 // Settings
                 HStack {
                     Spacer()
@@ -128,8 +129,10 @@ struct ProfileView: View {
                 .foregroundColor(.white)
                 .padding(.top, 8)
                 .padding(.bottom, 40)
+                }
+                .padding()
             }
-            .padding()
+            .background(Color.black)
         }
     }
 
@@ -141,21 +144,25 @@ struct ProfileView: View {
                 emptyText("No playlists yet.")
             } else {
                 ForEach(user.playlists) { playlist in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(playlist.title)
-                                .modifier(fontMod(size: 20))
-                            Text("\(playlist.games.count) games")
-                                .font(.custom("Jersey25-Regular", size: 14))
+                    NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(playlist.title)
+                                    .modifier(fontMod(size: 20))
+                                Text("\(playlist.games.count) games")
+                                    .font(.custom("Jersey25-Regular", size: 14))
+                                    .foregroundColor(.gray)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
                                 .foregroundColor(.gray)
                         }
-                        Spacer()
-                        actionButton("Share") { /* coming soon */ }
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(12)
                     }
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(12)
+                    .buttonStyle(.plain)
                 }
             }
         }
