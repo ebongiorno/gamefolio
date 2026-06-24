@@ -19,7 +19,7 @@ struct ProfileView: View {
 
     // Which list shows under the stat cards.
     private enum ProfileSection: String, CaseIterable, Identifiable {
-        case playlists = "Playlists", friends = "Friends", activity = "Activity"
+        case playlists = "Playlists", friends = "Friends"
         var id: String { rawValue }
     }
 
@@ -103,6 +103,11 @@ struct ProfileView: View {
                     statCard(value: user.friends.count, label: "Friends")
                 }
 
+                // Favorite game
+                if let favorite = favoriteGame(user) {
+                    favoriteGameCard(favorite)
+                }
+
                 // Section switcher
                 HStack(spacing: 28) {
                     ForEach(ProfileSection.allCases) { tab in
@@ -122,7 +127,6 @@ struct ProfileView: View {
                 switch section {
                 case .playlists: playlistList(user)
                 case .friends:   friendList(user)
-                case .activity:  activityPlaceholder()
                 }
 
                 // Log out
@@ -218,9 +222,44 @@ struct ProfileView: View {
         }
     }
 
-    private func activityPlaceholder() -> some View {
-        emptyText("No activity yet.")
-            .padding(.vertical, 30)
+    // Highest-rated game in the library (tie-break by hours played).
+    private func favoriteGame(_ user: User) -> Game? {
+        user.library.max { a, b in
+            a.rating != b.rating ? a.rating < b.rating : a.hours < b.hours
+        }
+    }
+
+    private func favoriteGameCard(_ game: Game) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Favorite Game")
+                .font(.custom("Jersey25-Regular", size: 16))
+                .foregroundColor(.gray)
+
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(game.title)
+                        .modifier(fontMod(size: 22))
+                    Text("by \(game.dev)")
+                        .font(.custom("Jersey25-Regular", size: 14))
+                        .foregroundColor(.gray)
+                    Text(game.genre.rawValue)
+                        .font(.custom("Jersey25-Regular", size: 14))
+                        .foregroundColor(.gray)
+                }
+                Spacer()
+                HStack(spacing: 2) {
+                    ForEach(0..<game.rating, id: \.self) { _ in
+                        Image(systemName: "star.fill")
+                            .foregroundColor(.yellow)
+                            .font(.caption)
+                    }
+                }
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(navy)
+        .cornerRadius(12)
     }
 
     // MARK: - Guest
