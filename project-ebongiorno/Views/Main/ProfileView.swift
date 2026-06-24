@@ -29,11 +29,7 @@ struct ProfileView: View {
             Color.black.ignoresSafeArea()
 
             if let user = store.currentUser {
-                if store.isLoggedIn {
-                    loggedInProfile(user)
-                } else {
-                    guestProfile(user)
-                }
+                profileContent(user)
             }
         }
         .sheet(isPresented: $showingLogin) {
@@ -42,9 +38,9 @@ struct ProfileView: View {
         }
     }
 
-    // MARK: - Logged in
+    // MARK: - Profile (guest and logged-in share this; friends are gated)
 
-    private func loggedInProfile(_ user: User) -> some View {
+    private func profileContent(_ user: User) -> some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
@@ -95,6 +91,20 @@ struct ProfileView: View {
                     actionButton("Edit Profile") { showingEditProfile = true }
                 }
 
+                // Guest: invite to create a real account (data carries over)
+                if !store.isLoggedIn {
+                    Button {
+                        showingLogin = true
+                    } label: {
+                        Text("Log In / Sign Up")
+                            .modifier(fontMod(size: 20))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
+                            .background(Capsule().fill(navy))
+                    }
+                    .foregroundColor(.white)
+                }
+
                 // Stats
                 HStack(spacing: 16) {
                     statCard(value: user.playlistsCreated, label: "Playlists")
@@ -125,7 +135,12 @@ struct ProfileView: View {
                 // Section content
                 switch section {
                 case .playlists: playlistList(user)
-                case .friends:   friendList(user)
+                case .friends:
+                    if store.isLoggedIn {
+                        friendList(user)
+                    } else {
+                        friendsLockedPrompt
+                    }
                 }
                 }
                 .padding(.bottom, 40)
@@ -250,40 +265,29 @@ struct ProfileView: View {
         .cornerRadius(12)
     }
 
-    // MARK: - Guest
-
-    private func guestProfile(_ user: User) -> some View {
-        VStack(spacing: 24) {
-            VStack(spacing: 4) {
-                AvatarView(data: user.avatarData, size: 70)
-
-                Text(user.name)
-                    .modifier(fontMod(size: 35))
-
-                Text("@\(user.username)")
-                    .font(.custom("Jersey25-Regular", size: 20))
-                    .foregroundColor(.gray)
-            }
-            .padding(.top, 40)
-
-            Text("You're browsing as a guest.")
-                .font(.custom("Jersey25-Regular", size: 18))
+    // Friends are the one guest-gated feature.
+    private var friendsLockedPrompt: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "person.2.fill")
+                .font(.system(size: 36))
                 .foregroundColor(.gray)
-
-            Spacer()
-
+            Text("Log in or sign up to add friends.")
+                .font(.custom("Jersey25-Regular", size: 16))
+                .foregroundColor(.gray)
+                .multilineTextAlignment(.center)
             Button {
                 showingLogin = true
             } label: {
-                Text("Log In")
-                    .modifier(fontMod(size: 22))
-                    .padding(.horizontal, 25)
-                    .padding(.vertical, 10)
+                Text("Log In / Sign Up")
+                    .modifier(fontMod(size: 18))
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 8)
                     .background(Capsule().fill(navy))
             }
             .foregroundColor(.white)
-            .padding(.bottom, 40)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 30)
     }
 
     // MARK: - Reusable pieces

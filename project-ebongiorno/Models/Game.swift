@@ -16,13 +16,15 @@ class Game: ObservableObject, Identifiable {
     @Published var hours: Double
     @Published var rating: Int
     var genre: Genre
+    var imageName: String?  // asset-catalog name; nil → placeholder art
 
-    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0, genre: Genre = .other) {
+    init(id: UUID = UUID(), _ title: String, by dev: String, hours: Double = 0.0, rating: Int = 0, genre: Genre = .other, imageName: String? = nil) {
         self.id = id
         self.title = title
         self.dev = dev
         self.hours = hours
         self.rating = rating
         self.genre = genre
+        self.imageName = imageName
     }
 }

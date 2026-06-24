@@ -29,38 +29,30 @@ class GamefolioStore: ObservableObject {
 
     init() {
         let sample = [
-            Game("Hollow Knight", by: "Team Cherry", hours: 32, rating: 5, genre: .adventure),
-            Game("Stardew Valley", by: "ConcernedApe", hours: 80, rating: 5, genre: .simulation),
-            Game("Hades", by: "Supergiant", hours: 45, rating: 5, genre: .action),
-            Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4, genre: .platformer),
-            Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5, genre: .rpg),
-            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle)
+            Game("Hollow Knight", by: "Team Cherry", hours: 32, rating: 5, genre: .adventure, imageName: "hollowknight"),
+            Game("Stardew Valley", by: "ConcernedApe", hours: 80, rating: 5, genre: .simulation, imageName: "stardewvalley"),
+            Game("Hades", by: "Supergiant", hours: 45, rating: 5, genre: .action, imageName: "hades"),
+            Game("Celeste", by: "Maddy Makes Games", hours: 12, rating: 4, genre: .platformer, imageName: "celeste"),
+            Game("Elden Ring", by: "FromSoftware", hours: 60, rating: 5, genre: .rpg, imageName: "eldenring"),
+            Game("Tetris", by: "Nintendo", hours: 10, rating: 4, genre: .puzzle, imageName: "tetris")
         ]
         self.catalog = sample
 
-        //JSON loading data here
-        if let database = JSONDataManager.shared.load() {
-            self.users = database.users.map {
-                User(
-                    id: $0.id,
-                    name: $0.name,
-                    username: $0.username,
-                    password: $0.password
-                )
-            }
-            
-            let guest = User(
-                name: "Guest",
-                username: "guest",
-                password: ""
-            )
-            self.guest = guest
-            self.currentUser = guest
-
-            return
+        // Restore persisted accounts, or seed a starter account on first launch.
+        if let saved = JSONDataManager.shared.load([UserSnapshot].self, from: Self.accountsFile) {
+            self.users = Self.rebuiltUsers(from: saved)
+        } else {
+            self.users = Self.seededUsers(sample)
         }
-        //END of JSON loading data
-        
+
+        let guest = User(name: "Guest", username: "guest", password: "")
+        self.guest = guest
+        self.currentUser = guest
+        loadGuestData(into: guest)
+    }
+
+    // Starter data on first launch (before anything is persisted).
+    private static func seededUsers(_ sample: [Game]) -> [User] {
         let test = User(name: "Test", username: "test", password: "123")
         test.bio = "Cozy-game enjoyer & FPS goblin. Always taking recs."
         test.library = Array(sample.prefix(4))
@@ -75,11 +67,17 @@ class GamefolioStore: ObservableObject {
                                    games: [sample[5]]))
         test.addFriend(User(name: "Emily Bongiorno", username: "emilyplays", password: ""))
         test.addFriend(User(name: "Emma Lopez", username: "emmagames", password: ""))
-        self.users = [test]
+        return [test]
+    }
 
-        let guest = User(name: "Guest", username: "guest", password: "")
-        self.guest = guest
-        self.currentUser = guest
+    // Rebuild accounts from snapshots, re-linking friends by id.
+    private static func rebuiltUsers(from snapshots: [UserSnapshot]) -> [User] {
+        let loaded = snapshots.map { $0.makeUser() }
+        let byID = Dictionary(uniqueKeysWithValues: loaded.map { ($0.id, $0) })
+        for (snap, user) in zip(snapshots, loaded) {
+            user.friends = snap.friends.compactMap { byID[$0] }
+        }
+        return loaded
     }
 
     func login(username: String, password: String) -> Bool {
@@ -92,47 +90,63 @@ class GamefolioStore: ObservableObject {
     func register(name: String, username: String, password: String) -> Bool {
         guard !users.contains(where: { $0.username == username }) else { return false }
         let user = User(name: name, username: username, password: password)
+
+        // Carry the guest's local work (bio, avatar, library, playlists) into
+        // the new account, then reset the guest so it starts fresh.
+        user.bio = guest.bio
+        user.avatarData = guest.avatarData
+        user.library = guest.library
+        user.playlists = guest.playlists
+        guest.name = "Guest"
+        guest.username = "guest"
+        guest.bio = ""
+        guest.avatarData = nil
+        guest.library = []
+        guest.playlists = []
+
         users.append(user)
         currentUser = user
+        persist()   // saves the cleared guest + the new account
         return true
     }
 
     func logout() { currentUser = guest }
-    
-    private func savedGame(from game: Game) -> SavedGame {
-        SavedGame(
-            id: game.id,
-            title: game.title,
-            dev: game.dev,
-            hours: game.hours,
-            rating: game.rating
-        )
+
+    // MARK: - Persistence (JSON files via JSONDataManager)
+    // The guest is a local profile saved to guest.json; registered accounts are
+    // saved to accounts.json. `persist()` writes both, so any change is safe
+    // whoever is signed in.
+
+    private static let guestFile = "guest.json"
+    private static let accountsFile = "accounts.json"
+
+    func persist() {
+        persistGuest()
+        persistAccounts()
     }
-    
-    private func savedPlaylist(from playlist: Playlist) -> SavedPlaylist {
-        SavedPlaylist(
-            id: playlist.id,
-            title: playlist.title,
-            description: playlist.description,
-            games: playlist.games.map(savedGame)
-        )
+
+    private func persistAccounts() {
+        JSONDataManager.shared.save(users.map(UserSnapshot.init), to: Self.accountsFile)
     }
-    
-    private func savedUser(from user: User) -> SavedUser {
-        SavedUser(
-            id: user.id,
-            name: user.name,
-            username: user.username,
-            password: user.passwordForPersistence,
-            library: user.library.map(savedGame),
-            playlists: user.playlists.map(savedPlaylist)
+
+    private func persistGuest() {
+        let snapshot = GuestSnapshot(
+            name: guest.name,
+            bio: guest.bio,
+            avatarData: guest.avatarData,
+            library: guest.library.map(GameSnapshot.init),
+            playlists: guest.playlists.map(PlaylistSnapshot.init)
         )
+        JSONDataManager.shared.save(snapshot, to: Self.guestFile)
     }
-    
-    func saveUsers() {
-        let database = SavedDatabase(
-            users: users.map(savedUser)
-        )
-        JSONDataManager.shared.save(database)
+
+    private func loadGuestData(into user: User) {
+        guard let snapshot = JSONDataManager.shared.load(GuestSnapshot.self, from: Self.guestFile)
+        else { return }
+        user.name = snapshot.name
+        user.bio = snapshot.bio
+        user.avatarData = snapshot.avatarData
+        user.library = snapshot.library.map(\.game)
+        user.playlists = snapshot.playlists.map(\.playlist)
     }
 }
