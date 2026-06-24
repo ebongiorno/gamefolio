@@ -25,7 +25,7 @@ struct SearchView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 12) {
                 Text("Search")
@@ -54,17 +54,7 @@ struct SearchView: View {
 
                                 Spacer()
 
-                                Button {
-                                    if let user = store.currentUser {
-                                        user.addToLibrary(game)
-                                        store.currentUser = user   // nudge
-                                        store.persist()
-                                    }
-                                } label: {
-                                    Image(systemName: "plus.circle.fill")
-                                        .font(.system(size: 26))
-                                        .foregroundColor(.white)
-                                }
+                                AddToPlaylistButton(game: game)
                             }
                             .padding()
                             .frame(maxWidth: .infinity, alignment: .leading)

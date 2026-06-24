@@ -17,18 +17,18 @@ struct LoginView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.black
+                Theme.background
                     .ignoresSafeArea()
-                
+
                 VStack(spacing: 25) {
-                    
+
                     //Header
                     HStack {
                         ZStack {
                             Image(systemName: "bookmark.fill")
                                 .font(.system(size: 28))
-                                .foregroundColor(.white)
-                            
+                                .foregroundColor(.primary)
+
                             Image(systemName: "bookmark.fill")
                                 .font(.system(size: 24))
                                 .foregroundColor(Color(red: 0.02, green: 0.09, blue: 0.33))
@@ -40,24 +40,23 @@ struct LoginView: View {
                         ZStack {
                             Image(systemName: "bookmark.fill")
                                 .font(.system(size: 28))
-                                .foregroundColor(.white)
-                            
+                                .foregroundColor(.primary)
+
                             Image(systemName: "bookmark.fill")
                                 .font(.system(size: 24))
                                 .foregroundColor(Color(red: 0.02, green: 0.09, blue: 0.33))
                         }
                     }
-                    .foregroundStyle(.white)
                     .padding(.horizontal)
-                    
+
                     Divider()
-                        .overlay(.white.opacity(0.3))
-                    
+                        .overlay(Color.gray.opacity(0.4))
+
                     //Login Title
                     Text("Log In")
                         .font(.custom("Jersey25-Regular", size: 30))
-                        .foregroundStyle(.white)
-                    
+                        .foregroundStyle(Color.primary)
+
                     //Username
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Username")
@@ -67,19 +66,19 @@ struct LoginView: View {
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .padding()
-                            .background(Color(.systemGray6).opacity(0.15))
-                            .foregroundStyle(.white)
+                            .background(Color.gray.opacity(0.2))
+                            .foregroundStyle(Color.primary)
                     }
-                    
+
                     //Password
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Password")
                             .modifier(fontMod(size: 20))
-                        
+
                         SecureField("", text: $password)
                             .padding()
-                            .background(Color(.systemGray6).opacity(0.15))
-                            .foregroundStyle(.white)
+                            .background(Color.gray.opacity(0.2))
+                            .foregroundStyle(Color.primary)
                     }
                     
                     //Links
@@ -132,7 +131,7 @@ struct LoginView: View {
             } label: {
                 Image(systemName: "xmark.circle.fill")
                     .font(.system(size: 30))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.secondary)
             }
             .padding()
         }

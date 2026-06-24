@@ -11,6 +11,6 @@ struct fontMod: ViewModifier { //.modifier(fontMod(size: #))
     func body(content: Content) -> some View {
         content
            .font(.custom("Jersey25-Regular", size: size))
-           .foregroundStyle(.white)
+           .foregroundStyle(Color.primary)   // adapts to Light/Dark
     }
 }

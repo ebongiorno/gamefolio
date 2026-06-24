@@ -15,7 +15,7 @@ struct PlaylistListView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             if playlists.isEmpty {
                 Text("No playlists yet.")
@@ -29,7 +29,7 @@ struct PlaylistListView: View {
                                 HStack {
                                     Image(systemName: "music.note.list")
                                         .font(.system(size: 24))
-                                        .foregroundColor(.white)
+                                        .foregroundColor(.primary)
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(playlist.title)
                                             .modifier(fontMod(size: 20))
@@ -55,9 +55,8 @@ struct PlaylistListView: View {
         }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
 

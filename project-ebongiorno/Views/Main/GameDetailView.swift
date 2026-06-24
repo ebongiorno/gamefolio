@@ -20,7 +20,7 @@ struct GameDetailView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
@@ -36,7 +36,8 @@ struct GameDetailView: View {
                         )
                         .overlay(alignment: .bottomLeading) {
                             Text(game.title)
-                                .modifier(fontMod(size: 34))
+                                .font(.custom("Jersey25-Regular", size: 34))
+                                .foregroundColor(.white)   // sits on dark art gradient
                                 .shadow(radius: 4)
                                 .padding()
                         }
@@ -67,7 +68,8 @@ struct GameDetailView: View {
                             showingPicker = true
                         } label: {
                             Text("Add to Playlist")
-                                .modifier(fontMod(size: 20))
+                                .font(.custom("Jersey25-Regular", size: 20))
+                                .foregroundColor(.white)   // on navy accent
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 12)
                                 .background(Capsule().fill(navy))
@@ -82,9 +84,8 @@ struct GameDetailView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
         .sheet(isPresented: $showingPicker) {
             AddToPlaylistSheet(game: game)
                 .environmentObject(store)
@@ -97,7 +98,7 @@ struct GameDetailView: View {
                 .foregroundColor(.gray)
             Spacer()
             Text(value)
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
         }
         .font(.custom("Jersey25-Regular", size: 18))
     }

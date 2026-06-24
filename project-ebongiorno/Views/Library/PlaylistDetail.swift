@@ -13,23 +13,23 @@ struct PlaylistDetailView: View {
     
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
-            
+            Theme.background.ignoresSafeArea()
+
             VStack(alignment: .leading, spacing: 20) {
                 Text(playlist.title)
                     .font(.custom("Jersey25-Regular", size: 35))
                     .bold()
-                    .foregroundColor(.white)
-                
+                    .foregroundColor(.primary)
+
                 Text(playlist.description)
                     .font(.custom("Jersey25-Regular", size: 20))
-                    .foregroundColor(.white.opacity(0.9))
-                
+                    .foregroundColor(.primary.opacity(0.9))
+
                 Text("\(playlist.games.count) games")
                     .font(.custom("Jersey25-Regular", size: 16))
                     .foregroundColor(.gray)
-                
-                Divider().background(Color.white)
+
+                Divider().background(Color.primary)
                 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
@@ -37,7 +37,7 @@ struct PlaylistDetailView: View {
                         ForEach(playlist.games) { game in
                             VStack(alignment: .leading) {
                                 Text(game.title)
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.primary)
                                 Text("by \(game.dev)")
                                     .font(.caption)
                                     .foregroundColor(.gray)

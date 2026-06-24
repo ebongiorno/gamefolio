@@ -14,6 +14,7 @@ struct ProfileView: View {
     @State private var showingLogin = false
     @State private var showingEditProfile = false
     @State private var showingSettings = false
+    @State private var showingFindFriends = false
     @State private var section: ProfileSection = .playlists
 
     private let navy = Color(red: 0.02, green: 0.09, blue: 0.33)
@@ -26,7 +27,7 @@ struct ProfileView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             if let user = store.currentUser {
                 profileContent(user)
@@ -52,7 +53,7 @@ struct ProfileView: View {
                     } label: {
                         Image(systemName: "gearshape.fill")
                             .font(.system(size: 22))
-                            .foregroundColor(.white)
+                            .foregroundColor(.primary)
                     }
                 }
 
@@ -97,7 +98,8 @@ struct ProfileView: View {
                         showingLogin = true
                     } label: {
                         Text("Log In / Sign Up")
-                            .modifier(fontMod(size: 20))
+                            .font(.custom("Jersey25-Regular", size: 20))
+                            .foregroundColor(.white)   // on navy accent
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
                             .background(Capsule().fill(navy))
@@ -146,7 +148,7 @@ struct ProfileView: View {
                 .padding(.bottom, 40)
                 .padding()
             }
-            .background(Color.black)
+            .background(Theme.background)
         }
         .sheet(isPresented: $showingEditProfile) {
             EditProfileView(user: user)
@@ -154,6 +156,10 @@ struct ProfileView: View {
         }
         .sheet(isPresented: $showingSettings) {
             SettingsView()
+                .environmentObject(store)
+        }
+        .sheet(isPresented: $showingFindFriends) {
+            FindFriendsView()
                 .environmentObject(store)
         }
     }
@@ -187,7 +193,7 @@ struct ProfileView: View {
 
                         ShareLink(item: playlistShareText(playlist)) {
                             Image(systemName: "square.and.arrow.up")
-                                .foregroundColor(.white)
+                                .foregroundColor(.primary)
                         }
                     }
                     .padding()
@@ -201,25 +207,45 @@ struct ProfileView: View {
 
     private func friendList(_ user: User) -> some View {
         VStack(spacing: 12) {
+            // Add Friends
+            Button {
+                showingFindFriends = true
+            } label: {
+                HStack {
+                    Image(systemName: "person.badge.plus")
+                    Text("Add Friends")
+                }
+                .font(.custom("Jersey25-Regular", size: 18))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .background(Capsule().fill(navy))
+                .foregroundColor(.white)   // on navy accent
+            }
+
             if user.friends.isEmpty {
                 emptyText("No friends yet.")
             } else {
                 ForEach(user.friends) { friend in
-                    HStack(spacing: 12) {
-                        AvatarView(data: friend.avatarData, size: 36)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(friend.name)
-                                .modifier(fontMod(size: 20))
-                            Text("@\(friend.username)")
-                                .font(.custom("Jersey25-Regular", size: 14))
+                    NavigationLink(destination: FriendProfileView(friend: friend)) {
+                        HStack(spacing: 12) {
+                            AvatarView(data: friend.avatarData, size: 36)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(friend.name)
+                                    .modifier(fontMod(size: 20))
+                                Text("@\(friend.username)")
+                                    .font(.custom("Jersey25-Regular", size: 14))
+                                    .foregroundColor(.gray)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
                                 .foregroundColor(.gray)
                         }
-                        Spacer()
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.gray.opacity(0.2))
+                        .cornerRadius(12)
                     }
-                    .padding()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.gray.opacity(0.2))
-                    .cornerRadius(12)
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -241,7 +267,8 @@ struct ProfileView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(game.title)
-                        .modifier(fontMod(size: 22))
+                        .font(.custom("Jersey25-Regular", size: 22))
+                        .foregroundColor(.white)   // on navy accent
                     Text("by \(game.dev)")
                         .font(.custom("Jersey25-Regular", size: 14))
                         .foregroundColor(.gray)
@@ -279,7 +306,8 @@ struct ProfileView: View {
                 showingLogin = true
             } label: {
                 Text("Log In / Sign Up")
-                    .modifier(fontMod(size: 18))
+                    .font(.custom("Jersey25-Regular", size: 18))
+                    .foregroundColor(.white)   // on navy accent
                     .padding(.horizontal, 20)
                     .padding(.vertical, 8)
                     .background(Capsule().fill(navy))
@@ -295,7 +323,8 @@ struct ProfileView: View {
     private func statCard(value: Int, label: String) -> some View {
         VStack(spacing: 4) {
             Text("\(value)")
-                .modifier(fontMod(size: 30))
+                .font(.custom("Jersey25-Regular", size: 30))
+                .foregroundColor(.white)   // on navy accent
             Text(label)
                 .font(.custom("Jersey25-Regular", size: 16))
                 .foregroundColor(.gray)

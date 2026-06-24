@@ -55,16 +55,15 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Color.black.ignoresSafeArea())
+            .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.black, for: .navigationBar)
+            .toolbarBackground(Theme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
             }
         }
@@ -74,10 +73,10 @@ struct SettingsView: View {
         Label {
             Text(title)
                 .font(.custom("Jersey25-Regular", size: 18))
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
         } icon: {
             Image(systemName: systemImage)
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
         }
     }
 }

@@ -29,7 +29,7 @@ struct ChangePasswordView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             VStack(alignment: .leading, spacing: 16) {
                 secureField("Current Password", text: $current)
@@ -49,16 +49,15 @@ struct ChangePasswordView: View {
         }
         .navigationTitle("Change Password")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Save") {
                     user.updatePassword(newPassword)
                     dismiss()
                 }
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
                 .disabled(!canSave)
             }
         }
@@ -73,7 +72,7 @@ struct ChangePasswordView: View {
                 .padding()
                 .background(Color.gray.opacity(0.2))
                 .cornerRadius(8)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.primary)
         }
     }
 

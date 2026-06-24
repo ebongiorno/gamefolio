@@ -25,7 +25,7 @@ struct AddToPlaylistSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.black.ignoresSafeArea()
+                Theme.background.ignoresSafeArea()
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -42,7 +42,7 @@ struct AddToPlaylistSheet: View {
                                     .padding()
                                     .background(Color.gray.opacity(0.2))
                                     .cornerRadius(8)
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(Color.primary)
                                 Button {
                                     createPlaylist()
                                 } label: {
@@ -75,13 +75,12 @@ struct AddToPlaylistSheet: View {
             }
             .navigationTitle("Add to Playlist")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.black, for: .navigationBar)
+            .toolbarBackground(Theme.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
-                        .foregroundColor(.white)
+                        .foregroundColor(.primary)
                 }
             }
         }

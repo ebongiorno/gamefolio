@@ -38,7 +38,7 @@ struct AccountSettingsView: View {
                             HStack {
                                 Text("Username")
                                     .font(.custom("Jersey25-Regular", size: 18))
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.primary)
                                 Spacer()
                                 Text("@\(user.username)")
                                     .font(.custom("Jersey25-Regular", size: 16))
@@ -51,7 +51,7 @@ struct AccountSettingsView: View {
                         } label: {
                             Text("Edit Profile")
                                 .font(.custom("Jersey25-Regular", size: 18))
-                                .foregroundColor(.white)
+                                .foregroundColor(.primary)
                         }
 
                         NavigationLink {
@@ -59,7 +59,7 @@ struct AccountSettingsView: View {
                         } label: {
                             Text("Change Password")
                                 .font(.custom("Jersey25-Regular", size: 18))
-                                .foregroundColor(.white)
+                                .foregroundColor(.primary)
                         }
                     }
                     .listRowBackground(Color.gray.opacity(0.2))
@@ -67,12 +67,11 @@ struct AccountSettingsView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(Color.black.ignoresSafeArea())
+        .background(Theme.background.ignoresSafeArea())
         .navigationTitle("Account")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.black, for: .navigationBar)
+        .toolbarBackground(Theme.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
 

@@ -12,6 +12,15 @@ import SwiftUI
 struct MainTabView: View {
     @EnvironmentObject var store: GamefolioStore
 
+    // Opaque (so it never flashes a different color mid-transition) but using
+    // the system background, which adapts to Light/Dark automatically.
+    init() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        UITabBar.appearance().standardAppearance = appearance
+        UITabBar.appearance().scrollEdgeAppearance = appearance
+    }
+
     var body: some View {
         TabView {
             HomeView()
